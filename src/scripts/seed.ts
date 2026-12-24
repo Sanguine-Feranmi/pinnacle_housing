@@ -426,7 +426,7 @@ async function main() {
         titleStart: "We're",
         titleEnd: "building communities.",
         description: aboutBanner.description,
-        cta: { label: aboutBanner.cta, href: "/about" },
+        cta: aboutBanner.cta,
         decorativeImages: aboutBannerImages,
       },
       ratingSummary: {
