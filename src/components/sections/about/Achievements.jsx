@@ -2,9 +2,9 @@ import Container from "@/components/shared/Container";
 import StackedDiamonds from "@/components/shared/icons/StackedDiamonds";
 import StatCard from "@/components/cards/StatCard";
 import AwardCard from "@/components/cards/AwardCard";
-import { achievements as defaultAchievements } from "@/data/about";
+import LastWordBreak from "@/components/shared/LastWordBreak";
 
-export default function Achievements({ achievements = defaultAchievements }) {
+export default function Achievements({ achievements }) {
   return (
     <section
       id="achievements"
@@ -17,7 +17,7 @@ export default function Achievements({ achievements = defaultAchievements }) {
             id="achievements-heading"
             className="font-display text-2xl font-bold text-white md:text-4xl lg:text-5xl"
           >
-            Our<br className="md:hidden" /> Achievements
+            <LastWordBreak text={achievements.title} />
           </h2>
           <StackedDiamonds />
         </div>

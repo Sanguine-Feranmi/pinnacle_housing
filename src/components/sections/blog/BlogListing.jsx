@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Loader2 } from "lucide-react";
 import Container from "@/components/shared/Container";
 import CategoryFilter from "@/components/shared/CategoryFilter";
 import NewsCard from "@/components/cards/NewsCard";
@@ -9,60 +8,34 @@ import FourPetalFlower from "@/components/shared/icons/FourPetalFlower";
 import { Button } from "@/components/ui/button";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
 import { categories } from "@/data/blog";
-import { getPosts } from "@/lib/api/blog";
+import { selectPosts } from "@/lib/api/blog";
 
-export default function BlogListing() {
+export default function BlogListing({ title, posts }) {
   const isDesktop = useMediaQuery("(min-width: 1024px)");
   const pageSize = isDesktop ? 6 : 4;
 
   const [category, setCategory] = useState("all");
-  const [items, setItems] = useState([]);
-  const [total, setTotal] = useState(0);
   const [page, setPage] = useState(1);
-  const [initialLoading, setInitialLoading] = useState(true);
-  const [loadingMore, setLoadingMore] = useState(false);
+  const { items, total } = selectPosts(posts, { category, page, pageSize });
 
   const gridRef = useRef(null);
-  const prevCountRef = useRef(0);
-  const focusPendingRef = useRef(false);
+  const focusIndexRef = useRef(null);
 
+  // After "Load More", move keyboard focus to the first new post.
   useEffect(() => {
-    let active = true;
-    getPosts({ category, page: 1, pageSize }).then(({ items: newItems, total: newTotal }) => {
-      if (!active) return;
-      setItems(newItems);
-      setTotal(newTotal);
-      setPage(1);
-      setInitialLoading(false);
-    });
-    return () => {
-      active = false;
-    };
-  }, [category, pageSize]);
-
-  useEffect(() => {
-    if (!focusPendingRef.current || !gridRef.current) return;
-    const links = gridRef.current.querySelectorAll("h3 a");
-    const target = links[prevCountRef.current];
-    target?.focus();
-    focusPendingRef.current = false;
-  }, [items]);
+    if (focusIndexRef.current === null) return;
+    gridRef.current?.querySelectorAll("h3 a")[focusIndexRef.current]?.focus();
+    focusIndexRef.current = null;
+  }, [page]);
 
   function handleCategoryChange(value) {
-    setInitialLoading(true);
     setCategory(value);
+    setPage(1);
   }
 
-  async function handleLoadMore() {
-    prevCountRef.current = items.length;
-    setLoadingMore(true);
-    const nextPage = page + 1;
-    const { items: newItems, total: newTotal } = await getPosts({ category, page: nextPage, pageSize });
-    setItems(newItems);
-    setTotal(newTotal);
-    setPage(nextPage);
-    setLoadingMore(false);
-    focusPendingRef.current = true;
+  function handleLoadMore() {
+    focusIndexRef.current = items.length;
+    setPage(page + 1);
   }
 
   const hasMore = items.length < total;
@@ -74,13 +47,13 @@ export default function BlogListing() {
           <div className="flex items-center gap-3">
             <FourPetalFlower />
             <h2 id="latest-news-heading" className="font-display text-2xl font-bold text-white md:text-4xl lg:text-5xl">
-              Latest News
+              {title}
             </h2>
           </div>
           <CategoryFilter categories={categories} value={category} onChange={handleCategoryChange} />
         </div>
 
-        {!initialLoading && items.length === 0 ? (
+        {items.length === 0 ? (
           <p className="py-16 text-center text-sm text-ink">No posts in this category yet.</p>
         ) : (
           <div
@@ -103,15 +76,8 @@ export default function BlogListing() {
 
         {hasMore && (
           <div className="mt-10 flex justify-center lg:mt-12">
-            <Button variant="dark" className="h-11 px-6" onClick={handleLoadMore} disabled={loadingMore}>
-              {loadingMore ? (
-                <>
-                  <Loader2 size={16} className="animate-spin" aria-hidden="true" />
-                  Loading...
-                </>
-              ) : (
-                "Load More"
-              )}
+            <Button variant="dark" className="h-11 px-6" onClick={handleLoadMore}>
+              Load More
             </Button>
           </div>
         )}

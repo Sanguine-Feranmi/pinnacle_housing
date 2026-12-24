@@ -48,37 +48,39 @@ export default function BlogHero({ title, description, featuredPosts }) {
         </p>
       </Container>
 
-      <section
-        aria-roledescription="carousel"
-        aria-label="Featured posts"
-        className="relative z-10 mt-10 lg:mt-8"
-      >
-        <div className="pl-4 sm:pl-6 md:pl-8 lg:pl-16">
-          <Carousel setApi={setApi} opts={OPTIONS}>
-            <CarouselContent>
-              {featuredPosts.map((post, i) => (
-                <CarouselItem key={post.id} className="basis-full md:basis-[93%] lg:basis-[58%]">
-                  <FeaturedPostCard post={post} imagePriority={i === 0} />
-                </CarouselItem>
-              ))}
-            </CarouselContent>
-          </Carousel>
-        </div>
+      {featuredPosts.length > 0 && (
+        <section
+          aria-roledescription="carousel"
+          aria-label="Featured posts"
+          className="relative z-10 mt-10 lg:mt-8"
+        >
+          <div className="pl-4 sm:pl-6 md:pl-8 lg:pl-16">
+            <Carousel setApi={setApi} opts={OPTIONS}>
+              <CarouselContent>
+                {featuredPosts.map((post, i) => (
+                  <CarouselItem key={post.id} className="basis-full md:basis-[93%] lg:basis-[58%]">
+                    <FeaturedPostCard post={post} imagePriority={i === 0} />
+                  </CarouselItem>
+                ))}
+              </CarouselContent>
+            </Carousel>
+          </div>
 
-        <Container>
-          <SliderControls
-            className="mt-10"
-            current={selected + 1}
-            total={total}
-            canPrev={selected > 0}
-            canNext={selected < total - 1}
-            onPrev={() => api?.scrollPrev()}
-            onNext={() => api?.scrollNext()}
-            prevLabel="Previous featured post"
-            nextLabel="Next featured post"
-          />
-        </Container>
-      </section>
+          <Container>
+            <SliderControls
+              className="mt-10"
+              current={selected + 1}
+              total={total}
+              canPrev={selected > 0}
+              canNext={selected < total - 1}
+              onPrev={() => api?.scrollPrev()}
+              onNext={() => api?.scrollNext()}
+              prevLabel="Previous featured post"
+              nextLabel="Next featured post"
+            />
+          </Container>
+        </section>
+      )}
     </section>
   );
 }

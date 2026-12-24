@@ -3,15 +3,15 @@ import SocialButton from "@/components/shared/SocialButton";
 import Facebook from "@/components/shared/icons/Facebook";
 import Linkedin from "@/components/shared/icons/Linkedin";
 import XLogo from "@/components/shared/icons/XLogo";
-import { contact, mapsUrl, socials } from "@/data/site";
+import { useSite } from "@/lib/content/SiteContext";
 
 const CONTACT_SOCIAL_IDS = ["facebook", "twitter", "linkedin"];
-// On this page the "twitter" social entry is shown as "X" with the XLogo
-// icon; the Footer keeps its own Twitter icon unchanged.
+
 const ICONS = { facebook: Facebook, twitter: XLogo, linkedin: Linkedin };
 const LABELS = { facebook: "Pinnacle on Facebook", twitter: "Pinnacle on X", linkedin: "Pinnacle on LinkedIn" };
 
 export default function ContactInfo() {
+  const { contact, mapsUrl, socials } = useSite();
   const contactSocials = CONTACT_SOCIAL_IDS.map((id) => socials.find((s) => s.id === id)).filter(Boolean);
 
   const getInTouch = (
@@ -42,7 +42,7 @@ export default function ContactInfo() {
     </div>
   );
 
-  const connect = (
+  const connect = contactSocials.length > 0 && (
     <div>
       <h2 className="font-display text-xl font-bold text-white md:text-2xl lg:text-[28px]">Connect with us</h2>
       <ul aria-label="Social media" className="mt-5 flex gap-5">

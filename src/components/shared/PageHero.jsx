@@ -2,9 +2,7 @@ import Container from "@/components/shared/Container";
 import WireArcs from "@/components/shared/WireArcs";
 import { cn } from "@/lib/utils";
 
-// Shared hero used by the About page (2 images -> split grid), the Service
-// detail pages (1 image -> single full-width image) and the Contact page
-// (layout="stacked": paragraph under the title instead of beside it).
+
 export default function PageHero({
   title,
   description,

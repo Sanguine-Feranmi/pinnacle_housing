@@ -21,12 +21,14 @@ export default function ProjectCard({ project }) {
         <MapPin size={12} className="text-muted-foreground" aria-hidden="true" />
         <span className="text-[11px] text-muted-foreground">{project.location}</span>
       </div>
-      <Badge
-        variant="outline"
-        className="mt-3 w-fit rounded-md border-input bg-secondary px-2 py-1 text-[10px] text-white"
-      >
-        {project.tag}
-      </Badge>
+      {project.tag && (
+        <Badge
+          variant="outline"
+          className="mt-3 w-fit rounded-md border-input bg-secondary px-2 py-1 text-[10px] text-white"
+        >
+          {project.tag}
+        </Badge>
+      )}
       <Link href={project.href} className={buttonClassName({ variant: "primary", className: "mt-4 h-11 w-full" })}>
         View Property
       </Link>

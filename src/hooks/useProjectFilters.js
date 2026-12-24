@@ -1,14 +1,15 @@
 "use client";
 
 import { useCallback, useMemo } from "react";
-import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { usePathname, useSearchParams } from "next/navigation";
 
 const KEYS = ["q", "location", "type", "cost"];
 
 // Syncs the search/filter state with the URL's query string so results are
-// shareable and survive a reload.
+// shareable and survive a reload. Filtering is client-side, so this uses
+// history.replaceState (which Next.js syncs with useSearchParams) instead of
+// router.replace, which would wait on a server round trip for every change.
 export function useProjectFilters() {
-  const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
 
@@ -25,9 +26,9 @@ export function useProjectFilters() {
         if (next[key]) params.set(key, next[key]);
       }
       const query = params.toString();
-      router.replace(`${pathname}${query ? `?${query}` : ""}`, { scroll: false });
+      window.history.replaceState(null, "", `${pathname}${query ? `?${query}` : ""}`);
     },
-    [router, pathname]
+    [pathname]
   );
 
   return { filters, setFilters };

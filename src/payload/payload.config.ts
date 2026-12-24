@@ -5,6 +5,7 @@ import { lexicalEditor } from "@payloadcms/richtext-lexical";
 import { resendAdapter } from "@payloadcms/email-resend";
 import { vercelBlobStorage } from "@payloadcms/storage-vercel-blob";
 import { buildConfig } from "payload";
+import sharp from "sharp";
 
 import { Users } from "./collections/Users";
 import { Media } from "./collections/Media";
@@ -42,34 +43,53 @@ const emailAdapter = process.env.RESEND_API_KEY
     })
   : undefined;
 
+// Only a real https address is fixed as the site's URL. With localhost here,
+// the admin opened from a phone would send every request to the phone itself.
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL?.startsWith("https://")
+  ? process.env.NEXT_PUBLIC_SITE_URL.replace(/\/$/, "")
+  : undefined;
+
 export default buildConfig({
-  serverURL: process.env.NEXT_PUBLIC_SITE_URL,
-  csrf: process.env.NEXT_PUBLIC_SITE_URL ? [process.env.NEXT_PUBLIC_SITE_URL] : [],
-  cors: process.env.NEXT_PUBLIC_SITE_URL ? [process.env.NEXT_PUBLIC_SITE_URL] : [],
+  serverURL: siteUrl,
+  csrf: siteUrl ? [siteUrl] : [],
+  cors: siteUrl ? [siteUrl] : [],
   admin: {
     user: Users.slug,
+    dateFormat: "d MMM yyyy, HH:mm",
+    meta: {
+      titleSuffix: " | Pinnacle Admin",
+      icons: [{ rel: "icon", type: "image/x-icon", url: "/favicon.ico" }],
+    },
+    components: {
+      graphics: {
+        Logo: "/payload/admin/Brand#Logo",
+        Icon: "/payload/admin/Brand#Icon",
+      },
+      beforeNavLinks: ["/payload/admin/NavLinks#NavLinks"],
+      beforeDashboard: ["/payload/admin/Dashboard#Dashboard"],
+    },
     importMap: {
       baseDir: path.resolve(dirname, ".."),
     },
   },
+  // The order here is the order in the sidebar (see admin/groups.ts).
   collections: [
-    Users,
-    Media,
+    Inquiries,
+    Subscribers,
     Projects,
     Posts,
-    PostCategories,
-    Authors,
     Services,
     Testimonials,
     TeamMembers,
     Faqs,
+    Media,
     Locations,
     CostRanges,
-    Inquiries,
-    Subscribers,
+    PostCategories,
+    Authors,
+    Users,
   ],
   globals: [
-    SiteSettings,
     HomePage,
     AboutPage,
     ProjectsPage,
@@ -78,9 +98,11 @@ export default buildConfig({
     LegalPrivacy,
     LegalTerms,
     NotFoundPage,
+    SiteSettings,
   ],
   editor: lexicalEditor({}),
   secret: process.env.PAYLOAD_SECRET ?? "",
+  sharp,
   typescript: {
     outputFile: path.resolve(dirname, "payload-types.ts"),
   },

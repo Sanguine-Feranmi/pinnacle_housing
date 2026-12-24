@@ -1,9 +1,20 @@
 import type { CollectionAfterChangeHook, CollectionAfterDeleteHook, GlobalAfterChangeHook } from "payload";
-import { revalidateTag } from "next/cache";
+import { revalidateTag as nextRevalidateTag } from "next/cache";
 
 // { expire: 0 } means "never serve stale" — an admin save/delete must flip
 // the public page immediately, not after a stale-while-revalidate window.
 const IMMEDIATE = { expire: 0 };
+
+// Scripts such as `npm run seed` run these hooks outside a Next.js server,
+// where there is no cache to revalidate and Next throws. Ignore only that.
+function revalidateTag(tag: string, profile: typeof IMMEDIATE) {
+  try {
+    nextRevalidateTag(tag, profile);
+  } catch (error) {
+    if (error instanceof Error && error.message.includes("static generation store missing")) return;
+    throw error;
+  }
+}
 
 // Revalidates the doc's own tag + the collection's list tag, and the old
 // slug's tag too when a slug changes (so stale pages at the previous URL
@@ -28,6 +39,18 @@ export function revalidateDocDeleteTag(listTag: string): CollectionAfterDeleteHo
     return doc;
   };
 }
+
+// Images are embedded in many pages, so a change to alt text, crop or file
+// refreshes everything tagged "media".
+export const revalidateMedia: CollectionAfterChangeHook = ({ doc, operation }) => {
+  if (operation === "update") revalidateTag("media", IMMEDIATE);
+  return doc;
+};
+
+export const revalidateMediaDelete: CollectionAfterDeleteHook = ({ doc }) => {
+  revalidateTag("media", IMMEDIATE);
+  return doc;
+};
 
 export function revalidateGlobalTag(tag: string): GlobalAfterChangeHook {
   return ({ doc }) => {

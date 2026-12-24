@@ -7,11 +7,11 @@ export const hero = {
     "With a commitment to quality, innovation, and customer satisfaction, we've established ourselves as a trusted leader in the construction and real estate industry. We're passionate about building exceptional homes and communities that exceed our clients' expectations.",
   images: [
     {
-      src: "https://placehold.co/900x420/0A0A0A/FF5A00?text=Team+Meeting",
+      src: "/team-meeting.jpg",
       alt: "Pinnacle team collaborating in a meeting",
     },
     {
-      src: "https://placehold.co/400x420/0A0A0A/FF5A00?text=Living+Room",
+      src: "/team-meet.jpg",
       alt: "Modern living room interior by Pinnacle",
     },
   ],
@@ -25,9 +25,9 @@ export const story = {
   ],
   quote: {
     text: "\"At Pinnacle, we believe that every home we build should be a masterpiece - a reflection of our clients' dreams and aspirations. That's why we're dedicated to pushing the boundaries of what's possible in construction and real estate.\"",
-    name: "John Doe",
+    name: "Prof. Kurt",
     role: "Founder and CEO",
-    avatar: "https://placehold.co/168x168/1A1A1A/FFFFFF?text=JD",
+    avatar: "/founder.png",
   },
   valuesIntro:
     "At Pinnacle, we're guided by a set of core values that shape our approach to every project we undertake. These values include:",
@@ -72,7 +72,7 @@ export const achievements = {
   ],
 };
 
-const TEAM_PHOTO = "https://placehold.co/400x320/0A0A0A/FF5A00?text=Team";
+const TEAM_PHOTO = ["/founder.png", "/vp-operation.png", "/director-of-design.png", "/jane-doe.png", "/john-doe.png", "/emily-smith.png", "/sarah-K.png","/jane-doe.png","/john-doe.png","/emily-smith.png","/sarah-K.png"];
 
 export const team = {
   title: "Our experienced team",
@@ -84,21 +84,21 @@ export const team = {
       name: "John Doe",
       role: "Founder and CEO",
       bio: "With over 20 years of experience in the construction and real estate industry, he has built a reputation for his unwavering commitment to quality and innovation.",
-      photo: "https://placehold.co/400x320/1A1A1A/FFFFFF?text=JD",
+      photo: TEAM_PHOTO[0],
     },
     {
       id: "m2",
       name: "Jane Smith",
       role: "VP of Operations",
       bio: "Jane Smith is the driving force behind Pinnacle's day-to-day operations. Her ability to navigate complex challenges and find creative solutions has been instrumental in our growth.",
-      photo: "https://placehold.co/400x320/1A1A1A/FFFFFF?text=JS",
+      photo: TEAM_PHOTO[1],
     },
     {
       id: "m3",
       name: "Michael Johnson",
       role: "Director of Design",
       bio: "He has a unique ability to transform even the most ambitious visions into reality. His innovative approach and attention to detail have earned him the respect of our clients.",
-      photo: "https://placehold.co/400x320/1A1A1A/FFFFFF?text=MJ",
+      photo: TEAM_PHOTO[3],
     },
     {
       id: "m4",
@@ -106,7 +106,7 @@ export const team = {
       name: "Sarah Williams",
       role: "Lead Architect",
       bio: "Sarah brings a meticulous design sensibility to every Pinnacle project, balancing client vision with structural practicality.",
-      photo: TEAM_PHOTO,
+      photo: TEAM_PHOTO[2],
     },
     {
       id: "m5",
@@ -114,7 +114,7 @@ export const team = {
       name: "Robert Brown",
       role: "Construction Manager",
       bio: "Robert keeps every build on schedule and on budget, coordinating closely with crews and subcontractors on site.",
-      photo: TEAM_PHOTO,
+      photo: TEAM_PHOTO[5],
     },
     {
       id: "m6",
@@ -122,7 +122,7 @@ export const team = {
       name: "Laura Davis",
       role: "Head of Property Management",
       bio: "Laura oversees Pinnacle's managed portfolio, ensuring every tenant and owner gets a responsive, well-run experience.",
-      photo: TEAM_PHOTO,
+      photo: TEAM_PHOTO[4],
     },
     {
       id: "m7",
@@ -130,7 +130,7 @@ export const team = {
       name: "Daniel Miller",
       role: "Development Director",
       bio: "Daniel leads Pinnacle's development pipeline, from site acquisition through entitlement and groundbreaking.",
-      photo: TEAM_PHOTO,
+      photo: TEAM_PHOTO[6],
     },
     {
       id: "m8",
@@ -138,7 +138,7 @@ export const team = {
       name: "Emma Wilson",
       role: "Marketing Director",
       bio: "Emma shapes how Pinnacle tells its story, from project launches to the brand's community presence.",
-      photo: TEAM_PHOTO,
+      photo: TEAM_PHOTO[7]
     },
     {
       id: "m9",
@@ -146,7 +146,7 @@ export const team = {
       name: "James Taylor",
       role: "Finance Director",
       bio: "James manages Pinnacle's financial planning and investment partnerships across every active development.",
-      photo: TEAM_PHOTO,
+      photo: TEAM_PHOTO[8],
     },
   ],
 };

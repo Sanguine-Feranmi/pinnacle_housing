@@ -17,18 +17,18 @@ export default function ArticleImages({ layout, items, aspectClassName }) {
 
   if (layout === "pair-wide") {
     return (
-      <div className="mt-6 flex flex-col gap-2 md:grid md:h-[230px] md:grid-cols-[1.8fr_1fr] lg:h-[272px]">
-        <img src={first.src} alt={first.alt} loading="lazy" className="aspect-[1.4/1] w-full rounded-xl object-cover md:h-full md:w-full" />
-        <img src={second.src} alt={second.alt} loading="lazy" className="aspect-[1.4/1] w-full rounded-xl object-cover md:h-full md:w-full" />
+      <div className="mt-6 flex flex-col gap-2 md:grid md:h-[230px] md:grid-cols-[1.8fr_1fr] md:grid-rows-1 lg:h-[272px]">
+        <img src={first.src} alt={first.alt} loading="lazy" className="aspect-[1.4/1] w-full rounded-xl object-cover md:aspect-auto md:h-full md:min-h-0" />
+        <img src={second.src} alt={second.alt} loading="lazy" className="aspect-[1.4/1] w-full rounded-xl object-cover md:aspect-auto md:h-full md:min-h-0" />
       </div>
     );
   }
 
   // pair-equal
   return (
-    <div className="mt-6 flex flex-col gap-2 md:grid md:h-[230px] md:grid-cols-2 lg:h-[272px]">
-      <img src={first.src} alt={first.alt} loading="lazy" className="aspect-[1.4/1] w-full rounded-xl object-cover md:h-full md:w-full" />
-      <img src={second.src} alt={second.alt} loading="lazy" className="aspect-[1.4/1] w-full rounded-xl object-cover md:h-full md:w-full" />
+    <div className="mt-6 flex flex-col gap-2 md:grid md:h-[230px] md:grid-cols-2 md:grid-rows-1 lg:h-[272px]">
+      <img src={first.src} alt={first.alt} loading="lazy" className="aspect-[1.4/1] w-full rounded-xl object-cover md:aspect-auto md:h-full md:min-h-0" />
+      <img src={second.src} alt={second.alt} loading="lazy" className="aspect-[1.4/1] w-full rounded-xl object-cover md:aspect-auto md:h-full md:min-h-0" />
     </div>
   );
 }

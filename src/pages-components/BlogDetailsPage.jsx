@@ -8,17 +8,16 @@ import ArticleBody from "@/components/detail/ArticleBody";
 import TableOfContents from "@/components/detail/TableOfContents";
 import PostMeta from "@/components/sections/blog-details/PostMeta";
 import RecentArticles from "@/components/sections/blog-details/RecentArticles";
-import { readingTime } from "@/lib/readingTime";
+import { readingTime, sectionsText } from "@/lib/readingTime";
 import { useCurrentUrl } from "@/hooks/useCurrentUrl";
 
 const TITLE_CLASS =
   "mt-10 font-display text-[28px] leading-tight font-bold text-white break-words md:max-w-[720px] md:text-5xl lg:mt-14 lg:max-w-[720px] lg:text-[64px]";
 const HERO_IMAGE_ASPECT = "aspect-[5/6] md:aspect-[1.15/1] lg:aspect-[2.2/1]";
 
-// `post` is already resolved server-side (app/news/[slug]/page.tsx calls
-// getPostBySlug + notFound() before rendering this component), so there's
-// no client fetch or loading skeleton here anymore.
-export default function BlogDetailsPage({ post }) {
+// `post` and `recent` are resolved on the server
+// (app/(frontend)/news/[slug]/page.tsx).
+export default function BlogDetailsPage({ post, recent }) {
   const shareUrl = useCurrentUrl();
   const articleRef = useRef(null);
 
@@ -26,9 +25,7 @@ export default function BlogDetailsPage({ post }) {
     .filter((section) => section.heading)
     .map((section) => ({ id: section.id, heading: section.heading }));
 
-  const minutes = readingTime(
-    post.sections.flatMap((section) => [...section.paragraphs, ...(section.list?.items ?? [])])
-  );
+  const minutes = readingTime(sectionsText(post.sections));
 
   return (
     <>
@@ -56,7 +53,7 @@ export default function BlogDetailsPage({ post }) {
         article={<ArticleBody sections={post.sections} articleRef={articleRef} />}
       />
 
-      <RecentArticles slug={post.slug} />
+      <RecentArticles posts={recent} />
       <CtaBanner />
     </>
   );

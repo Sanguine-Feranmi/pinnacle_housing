@@ -7,25 +7,36 @@ import { Input } from "@/components/ui/input";
 import { Select, SelectTrigger, SelectValue, SelectContent, SelectItem } from "@/components/ui/select";
 import IconField from "@/components/forms/IconField";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
-import { locations, types, costRanges } from "@/data/projects";
 
 const INPUT_CLASS =
   "h-11 w-full rounded-md border border-[#2A2A2A] bg-black px-4 text-sm text-white placeholder:text-[#BFBFBF] transition-colors duration-150 focus-visible:border-brand focus-visible:ring-1 focus-visible:ring-brand md:h-12 lg:h-12 lg:text-base";
 
+// SelectTrigger sets its own height via data-[size=default], so the height
+// here has to use the same variant to win.
 const SELECT_TRIGGER_CLASS =
-  "h-11 w-full justify-between rounded-md border border-[#2A2A2A] bg-[#141414] pr-3 pl-10 text-sm text-white/90 hover:bg-[#141414] data-placeholder:text-[#BFBFBF] focus-visible:border-brand focus-visible:ring-1 focus-visible:ring-brand md:h-12 lg:h-12 lg:text-base";
+  "data-[size=default]:h-11 w-full justify-between rounded-md border border-[#2A2A2A] bg-[#141414] pr-3 pl-10 text-sm text-white/90 hover:bg-[#141414] data-placeholder:text-[#BFBFBF] focus-visible:border-brand focus-visible:ring-1 focus-visible:ring-brand md:data-[size=default]:h-12 lg:text-base";
 
-export default function PropertySearchBar({ initialValues, onSearch }) {
+export default function PropertySearchBar({ options, initialValues, onSearch }) {
+  const { locations, types, costRanges } = options;
   const isDesktop = useMediaQuery("(min-width: 1024px)");
   const isTabletUp = useMediaQuery("(min-width: 768px)");
 
-  // Parent remounts this component (via a changing `key`) whenever
-  // `initialValues` changes externally, so these only need their initial
-  // value here — no prop->state sync effect required.
   const [q, setQ] = useState(initialValues.q);
   const [location, setLocation] = useState(initialValues.location);
   const [type, setType] = useState(initialValues.type);
   const [cost, setCost] = useState(initialValues.cost);
+
+  // Re-sync the fields when the applied filters change (e.g. "Clear
+  // filters"). Adjusting state during render, rather than remounting via
+  // `key`, keeps keyboard focus in the form after a search.
+  const [applied, setApplied] = useState(initialValues);
+  if (applied !== initialValues) {
+    setApplied(initialValues);
+    setQ(initialValues.q);
+    setLocation(initialValues.location);
+    setType(initialValues.type);
+    setCost(initialValues.cost);
+  }
 
   function handleSubmit(e) {
     e.preventDefault();
@@ -54,7 +65,7 @@ export default function PropertySearchBar({ initialValues, onSearch }) {
         Location
       </label>
       <IconField icon={Flag}>
-        <Select value={location || undefined} onValueChange={setLocation}>
+        <Select items={locations} value={location || null} onValueChange={setLocation}>
           <SelectTrigger id="property-location" className={SELECT_TRIGGER_CLASS}>
             <SelectValue placeholder="Location" />
           </SelectTrigger>
@@ -76,7 +87,7 @@ export default function PropertySearchBar({ initialValues, onSearch }) {
         Type
       </label>
       <IconField icon={Building2}>
-        <Select value={type || undefined} onValueChange={setType}>
+        <Select items={types} value={type || null} onValueChange={setType}>
           <SelectTrigger id="property-type" className={SELECT_TRIGGER_CLASS}>
             <SelectValue placeholder="Type" />
           </SelectTrigger>
@@ -98,7 +109,7 @@ export default function PropertySearchBar({ initialValues, onSearch }) {
         Project Cost
       </label>
       <IconField icon={Wallet}>
-        <Select value={cost || undefined} onValueChange={setCost}>
+        <Select items={costRanges} value={cost || null} onValueChange={setCost}>
           <SelectTrigger id="property-cost" className={SELECT_TRIGGER_CLASS}>
             <SelectValue placeholder="Project Cost" />
           </SelectTrigger>

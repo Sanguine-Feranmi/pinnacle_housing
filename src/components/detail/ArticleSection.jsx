@@ -1,15 +1,28 @@
 import ArticleImages from "@/components/detail/ArticleImages";
+import InlineText from "@/components/shared/InlineText";
 import { cn } from "@/lib/utils";
+
+const LINK_CLASS = "text-white underline underline-offset-4 hover:text-brand";
+const text = (value) => [{ type: "text", text: value }];
+
+// Text written in the admin arrives as ordered `blocks`. The built-in
+// content has `paragraphs` followed by an optional `list`.
+function toBlocks(section) {
+  if (section.blocks) return section.blocks;
+  return [
+    ...section.paragraphs.map((paragraph) => ({ type: "p", children: text(paragraph) })),
+    ...(section.list ? [{ type: section.list.ordered ? "ol" : "ul", items: section.list.items.map(text) }] : []),
+  ];
+}
 
 // A section without a `heading` renders paragraphs only (used for opening
 // paragraphs with no heading of their own) and is skipped by any table of
 // contents built from the sections list.
 export default function ArticleSection({ section, isFirst }) {
   const headingId = section.heading ? `${section.id}-heading` : undefined;
-  const ListTag = section.list?.ordered ? "ol" : "ul";
 
   return (
-    <section id={section.id} aria-labelledby={headingId}>
+    <section id={section.id} aria-labelledby={headingId} className="scroll-mt-28">
       {section.heading && (
         <h2
           id={headingId}
@@ -22,27 +35,31 @@ export default function ArticleSection({ section, isFirst }) {
         </h2>
       )}
 
-      {section.paragraphs.map((paragraph, i) => (
-        <p
-          key={i}
-          className={cn(
-            "text-sm leading-relaxed text-[#D4D4D4] md:text-base",
-            isFirst && !section.heading && i === 0 ? "mt-0" : "mt-5"
-          )}
-        >
-          {paragraph}
-        </p>
-      ))}
-
-      {section.list && (
-        <ListTag className={cn("mt-5 space-y-0.5 pl-6", section.list.ordered ? "list-decimal" : "list-disc")}>
-          {section.list.items.map((item, i) => (
-            <li key={i} className="text-sm leading-relaxed text-[#D4D4D4] md:text-base">
-              {item}
-            </li>
-          ))}
-        </ListTag>
-      )}
+      {toBlocks(section).map((block, i) => {
+        if (block.type === "ul" || block.type === "ol") {
+          const ListTag = block.type;
+          return (
+            <ListTag key={i} className={cn("mt-5 space-y-0.5 pl-6", block.type === "ol" ? "list-decimal" : "list-disc")}>
+              {block.items.map((item, j) => (
+                <li key={j} className="text-sm leading-relaxed text-[#D4D4D4] md:text-base">
+                  <InlineText nodes={item} linkClassName={LINK_CLASS} />
+                </li>
+              ))}
+            </ListTag>
+          );
+        }
+        return (
+          <p
+            key={i}
+            className={cn(
+              "text-sm leading-relaxed text-[#D4D4D4] md:text-base",
+              isFirst && !section.heading && i === 0 ? "mt-0" : "mt-5"
+            )}
+          >
+            <InlineText nodes={block.children} linkClassName={LINK_CLASS} />
+          </p>
+        );
+      })}
 
       {section.images && (
         <ArticleImages

@@ -1,45 +1,32 @@
-import { projects } from "@/data/projects";
+// Searching, filtering and paging for lists of projects. The projects
+// themselves come from the server (lib/content) and are passed in.
 
-// Currently reads from data/projects.js and wraps the result in a Promise
-// (with a short simulated network delay) so it can later be swapped for
-// fetch('/api/projects?...') without changing any component.
-
-function delay(value, ms = 300) {
-  return new Promise((resolve) => setTimeout(() => resolve(value), ms));
-}
-
-export function getProjects({ q = "", location = "", type = "", cost = "", page = 1, pageSize = 6 } = {}) {
+export function selectProjects(
+  projects,
+  { q = "", location = "", type = "", cost = "", page = 1, pageSize = 6 } = {}
+) {
   const query = q.trim().toLowerCase();
 
   const filtered = projects.filter((project) => {
     const matchesQuery =
-      !query ||
-      project.title.toLowerCase().includes(query) ||
-      project.description.toLowerCase().includes(query) ||
-      project.location.toLowerCase().includes(query);
+      !query || [project.title, project.description, project.location].some((text) => text.toLowerCase().includes(query));
 
-    const matchesLocation = !location || project.locationValue === location;
-    const matchesType = !type || project.type === type;
-    const matchesCost = !cost || project.costRange === cost;
-
-    return matchesQuery && matchesLocation && matchesType && matchesCost;
+    return (
+      matchesQuery &&
+      (!location || project.locationValue === location) &&
+      (!type || project.type === type) &&
+      (!cost || project.costRange === cost)
+    );
   });
 
-  const items = filtered.slice(0, page * pageSize);
-
-  return delay({ items, total: filtered.length });
+  return { items: filtered.slice(0, page * pageSize), total: filtered.length };
 }
 
-export function getProjectBySlug(slug) {
-  return delay(projects.find((project) => project.slug === slug) ?? null);
-}
-
-export function getRelatedProjects(slug, limit = 3) {
+// Same type first, then everything else.
+export function selectRelatedProjects(projects, slug, limit = 3) {
   const current = projects.find((project) => project.slug === slug);
   const others = projects.filter((project) => project.slug !== slug);
-
-  const sameType = others.filter((project) => current && project.type === current.type);
-  const rest = others.filter((project) => !sameType.includes(project));
-
-  return delay([...sameType, ...rest].slice(0, limit));
+  const sameType = others.filter((project) => project.type === current?.type);
+  const rest = others.filter((project) => project.type !== current?.type);
+  return [...sameType, ...rest].slice(0, limit);
 }

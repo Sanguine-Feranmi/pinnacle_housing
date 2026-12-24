@@ -1,9 +1,8 @@
 // All Blog / News copy and placeholder data. Mirrors the shape lib/api/blog.js
 // will later read from a real backend instead of this file.
 
-const POST_IMAGE = "https://placehold.co/900x640/0A0A0A/FF5A00?text=Blog+Post";
-const HERO_IMAGE = "https://placehold.co/1400x740/0A0A0A/FF5A00?text=Post+Hero";
-const DEFAULT_AUTHOR = { name: "Mira", avatar: "https://placehold.co/64x64/1A1A1A/FFFFFF?text=M" };
+const POST_IMAGE = ["/services.png", "/featured-project-1.png", "/featured-project-2.png", "/featured-project-3.png", "/featured-project-4.png", "/featured-project-5.png", "/featured-project-6.png"];
+const DEFAULT_AUTHOR = { name: "Mira", avatar: "https://placehold.co/64x64/1A1A1A/FFFFFF?text=M"};
 
 // Segmented filter options shown on the listing. "value" is what a post's
 // filterTags entries reference.
@@ -24,6 +23,10 @@ export const categoryFilterMap = {
   "Smart Homes": ["sustainability"],
 };
 
+// Cards cycle through POST_IMAGE in order. The pick must be the same on the
+// server and in the browser (so no Math.random()), or images swap on load.
+let postCount = 0;
+
 function post({
   id,
   title,
@@ -33,7 +36,9 @@ function post({
   featured = false,
   intro,
   author = DEFAULT_AUTHOR,
-  heroImage = HERO_IMAGE,
+  image = POST_IMAGE[postCount++ % POST_IMAGE.length],
+  // The detail page hero is the card's own image unless a post sets one.
+  heroImage = image,
   heroImageAlt,
   sections,
 }) {
@@ -50,7 +55,7 @@ function post({
     category,
     filterTags: categoryFilterMap[category] ?? [],
     date,
-    image: POST_IMAGE,
+    image,
     imageAlt: title,
     featured,
     href: `/news/${slug}`,
@@ -81,8 +86,7 @@ export const posts = [
   }),
   post({
     id: "featured-2",
-    // TODO: confirm copy — title was truncated in the design
-    title: "The Benefits of Energy-Efficient Homes",
+    title: "Benefits of Energy-Efficient Homes",
     category: "Smart Homes",
     excerpt:
       "In this blog post, we'll discuss how energy-efficient homes can benefit both the environment and your wallet. We'll explore the latest technologies and strategies for making your home more efficient, from insulation to solar panels.",

@@ -1,9 +1,31 @@
 import Container from "@/components/shared/Container";
 import QuoteCard from "@/components/cards/QuoteCard";
-import { story as defaultStory } from "@/data/about";
+import InlineText from "@/components/shared/InlineText";
 
-export default function StoryValues({ story = defaultStory }) {
-  const [paragraph1, paragraph2] = story.paragraphs;
+const LINK_CLASS = "text-white underline underline-offset-4 hover:text-brand";
+
+function StoryBlock({ block }) {
+  if (!block.items) {
+    return (
+      <p>
+        <InlineText nodes={block.children} linkClassName={LINK_CLASS} />
+      </p>
+    );
+  }
+  const ListTag = block.type;
+  return (
+    <ListTag className={block.type === "ol" ? "list-decimal pl-6" : "list-disc pl-6"}>
+      {block.items.map((item, i) => (
+        <li key={i}>
+          <InlineText nodes={item} linkClassName={LINK_CLASS} />
+        </li>
+      ))}
+    </ListTag>
+  );
+}
+
+export default function StoryValues({ story }) {
+  const [firstBlock, ...otherBlocks] = story.blocks;
 
   return (
     <section id="story" aria-labelledby="story-heading" className="scroll-mt-20 bg-black py-16 md:py-20 lg:py-28">
@@ -23,11 +45,13 @@ export default function StoryValues({ story = defaultStory }) {
         </h2>
 
         <div className="mt-10 space-y-6 text-sm leading-relaxed text-ink lg:col-span-7 lg:mt-0 lg:text-base">
-          <p>{paragraph1}</p>
+          {firstBlock && <StoryBlock block={firstBlock} />}
 
           <QuoteCard quote={story.quote} />
 
-          <p>{paragraph2}</p>
+          {otherBlocks.map((block, i) => (
+            <StoryBlock key={i} block={block} />
+          ))}
 
           <div>
             <p>{story.valuesIntro}</p>

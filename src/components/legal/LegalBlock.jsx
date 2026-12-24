@@ -1,24 +1,12 @@
+import InlineText from "@/components/shared/InlineText";
 import { cn } from "@/lib/utils";
 
-function LegalLink({ child }) {
-  return (
-    <a
-      href={child.href}
-      target={child.external ? "_blank" : undefined}
-      rel={child.external ? "noopener noreferrer" : undefined}
-      className="rounded-sm text-white underline underline-offset-4 hover:text-brand focus-visible:ring-2 focus-visible:ring-brand focus-visible:outline-none"
-    >
-      {child.text}
-    </a>
-  );
-}
+const LINK_CLASS =
+  "rounded-sm text-white underline underline-offset-4 hover:text-brand focus-visible:ring-2 focus-visible:ring-brand focus-visible:outline-none";
 
 function renderChildren(block) {
   if (!block.children) return block.text;
-
-  return block.children.map((child, i) =>
-    child.type === "link" ? <LegalLink key={i} child={child} /> : <span key={i}>{child.text}</span>
-  );
+  return <InlineText nodes={block.children} linkClassName={LINK_CLASS} />;
 }
 
 // `compact` is true when this heading directly follows a heading one level
@@ -68,13 +56,21 @@ export default function LegalBlock({ block, compact }) {
       );
 
     case "ul":
+    case "ol": {
+      const ListTag = block.type;
       return (
-        <ul className="mt-6 list-disc space-y-2 pl-6 text-sm leading-relaxed font-light text-ink lg:text-base">
+        <ListTag
+          className={cn(
+            "mt-6 space-y-2 pl-6 text-sm leading-relaxed font-light text-ink lg:text-base",
+            block.type === "ol" ? "list-decimal" : "list-disc"
+          )}
+        >
           {block.items.map((item, i) => (
-            <li key={i}>{item}</li>
+            <li key={i}>{typeof item === "string" ? item : <InlineText nodes={item} linkClassName={LINK_CLASS} />}</li>
           ))}
-        </ul>
+        </ListTag>
       );
+    }
 
     case "p":
     default:

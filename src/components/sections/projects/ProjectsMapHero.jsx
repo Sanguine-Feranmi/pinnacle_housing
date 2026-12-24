@@ -3,12 +3,10 @@ import WireArcs from "@/components/shared/WireArcs";
 import MapPin from "@/components/sections/projects/MapPin";
 import PropertySearchBar from "@/components/sections/projects/PropertySearchBar";
 
-const MAP_IMAGE = {
-  src: "https://placehold.co/1600x820/0A0A0A/FF5A00?text=City+Map",
-  alt: "Aerial map of Pinnacle project locations",
-};
-
-export default function ProjectsMapHero({ projects, initialValues, onSearch }) {
+// The original map file has a white notch baked into its top-left corner; the
+// slight scale-up on the <img> below pushes it outside the rounded frame. The
+// admin's pin picker (payload/admin/MapPinPicker.tsx) mirrors this crop.
+export default function ProjectsMapHero({ mapImage, projects, filterOptions, initialValues, onSearch }) {
   const pinned = projects.filter((project) => project.pin);
 
   return (
@@ -28,10 +26,10 @@ export default function ProjectsMapHero({ projects, initialValues, onSearch }) {
       <Container className="relative z-10">
         <div className="relative overflow-hidden rounded-2xl md:rounded-xl">
           <img
-            src={MAP_IMAGE.src}
-            alt={MAP_IMAGE.alt}
+            src={mapImage.src}
+            alt={mapImage.alt}
             loading="eager"
-            className="aspect-[5/7] w-full object-cover md:aspect-[6/5] lg:aspect-[1.95/1]"
+            className="aspect-[5/7] w-full origin-bottom-right scale-[1.03] object-cover md:aspect-[6/5] lg:aspect-[1.95/1]"
           />
           <nav aria-label="Project locations on map" className="absolute inset-0">
             {pinned.map((project) => (
@@ -42,7 +40,7 @@ export default function ProjectsMapHero({ projects, initialValues, onSearch }) {
 
         <div className="relative z-20 mx-[5%] -mt-16 md:mx-[4.5%]">
           <PropertySearchBar
-            key={`${initialValues.q}|${initialValues.location}|${initialValues.type}|${initialValues.cost}`}
+            options={filterOptions}
             initialValues={initialValues}
             onSearch={onSearch}
           />

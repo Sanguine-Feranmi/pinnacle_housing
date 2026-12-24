@@ -3,10 +3,10 @@
 
 // TODO: confirm real contact details
 export const contact = {
-  email: "info@pinnacle.com",
-  phone: "+1 (123) 456-7890",
-  phoneTel: "+11234567890",
-  address: "123 Main St, Anytown, USA 12345",
+  email: "feranmibayeri@gmail.com",
+  phone: "+234 (902) 969-4787",
+  phoneTel: "+2349029694787",
+  address: "Olodo, Ibadan, Oyo state, Nigeria",
 };
 
 export const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(contact.address)}`;

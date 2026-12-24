@@ -9,12 +9,6 @@ import FourPetalFlower from "@/components/shared/icons/FourPetalFlower";
 import NewsCard from "@/components/cards/NewsCard";
 import { Carousel, CarouselContent, CarouselItem } from "@/components/ui/carousel";
 import { buttonClassName } from "@/components/ui/button";
-import { posts } from "@/data/blog";
-
-// Reuses the real Blog posts catalog (data/blog.js) instead of a separate,
-// disconnected placeholder list, so "Read more..." always lands on a real
-// /news/{slug} page.
-const defaultNews = posts.slice(0, 6);
 
 const OPTIONS = {
   slidesToScroll: 1,
@@ -23,7 +17,7 @@ const OPTIONS = {
   },
 };
 
-export default function LatestNews({ news = defaultNews }) {
+export default function LatestNews({ heading, news }) {
   const [api, setApi] = useState(null);
   const [selected, setSelected] = useState(0);
   const [total, setTotal] = useState(1);
@@ -46,8 +40,8 @@ export default function LatestNews({ news = defaultNews }) {
         <SectionHeader
           id="news-heading"
           icon={<FourPetalFlower />}
-          title="Latest News"
-          description="We've built a reputation for delivering exceptional results and exceeding our clients' expectations. From luxurious residential homes to state-of-the-art commercial properties, our team of experts is dedicated to bringing your vision to life."
+          title={heading.title}
+          description={heading.description}
           action={
             <Link href="/news" className={buttonClassName({ variant: "dark" })}>
               View all blog post

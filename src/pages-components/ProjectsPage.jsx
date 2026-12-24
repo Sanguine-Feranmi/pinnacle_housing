@@ -4,9 +4,8 @@ import CtaBanner from "@/components/sections/CtaBanner";
 import ProjectsMapHero from "@/components/sections/projects/ProjectsMapHero";
 import ProjectsGrid from "@/components/sections/projects/ProjectsGrid";
 import { useProjectFilters } from "@/hooks/useProjectFilters";
-import { projects } from "@/data/projects";
 
-export default function ProjectsPage() {
+export default function ProjectsPage({ content, projects, filterOptions }) {
   const { filters, setFilters } = useProjectFilters();
 
   function handleSearch(values) {
@@ -20,8 +19,20 @@ export default function ProjectsPage() {
 
   return (
     <>
-      <ProjectsMapHero projects={projects} initialValues={filters} onSearch={handleSearch} />
-      <ProjectsGrid filters={filters} onClearFilters={handleClearFilters} />
+      <ProjectsMapHero
+        mapImage={content.mapImage}
+        projects={projects}
+        filterOptions={filterOptions}
+        initialValues={filters}
+        onSearch={handleSearch}
+      />
+      <ProjectsGrid
+        title={content.title}
+        description={content.description}
+        projects={projects}
+        filters={filters}
+        onClearFilters={handleClearFilters}
+      />
       <CtaBanner />
     </>
   );

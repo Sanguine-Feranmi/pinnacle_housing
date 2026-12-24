@@ -18,7 +18,7 @@ export default function FloatingReviewCard({ review, className }) {
         <StarRating rating={review.rating} size={12} />
         <p className="mt-1.5 text-xs text-white">{review.quote}</p>
         <p className="mt-1.5 text-[10px] font-semibold text-white">
-          {review.name} | {review.role}
+          {[review.name, review.role].filter(Boolean).join(" | ")}
         </p>
       </div>
     </div>

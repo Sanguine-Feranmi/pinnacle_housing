@@ -14,8 +14,10 @@ export const hero = {
   title: ["Creating a Better", "Tomorrow, One", "Home at a Time"],
   description:
     "We've built a reputation for delivering exceptional results and exceeding our clients' expectations. From luxurious residential homes to state-of-the-art commercial properties, our team of experts is dedicated to bringing your vision to life.",
-  image: "https://placehold.co/640x900/000000/FF5A00?text=Tower",
+  image: "/tower.png",
   imageAlt: "Ornate golden skyscraper tower",
+  primaryCta: { label: "Schedule a Call", href: "/contact#inquiry" },
+  secondaryCta: { label: "View Our Projects", href: "/projects" },
   reviews: [
     {
       id: "r1",
@@ -39,25 +41,29 @@ export const hero = {
 };
 
 export const aboutBanner = {
+  titleStart: "We’re",
+  titleEnd: "building communities.",
   description:
     "With a commitment to excellence and a focus on innovation, we've established ourselves as a leader in the real estate and construction industry.",
-  cta: "Learn More About Us...",
-  interiorImage1: "https://placehold.co/360x440/1A1A1A/FF5A00?text=Interior",
-  interiorImage2: "https://placehold.co/360x440/1A1A1A/FF5A00?text=Interior",
+  cta: { label: "Learn More About Us...", href: "/about" },
+  interiorImage1: "/we-are-building-faded.png",
+  interiorImage2: "/we-are-building-faded.png",
 };
 
 export const ratingSummary = {
   avatars: [
-    "https://placehold.co/64x64/1A1A1A/FFFFFF?text=1",
-    "https://placehold.co/64x64/1A1A1A/FFFFFF?text=2",
-    "https://placehold.co/64x64/1A1A1A/FFFFFF?text=3",
-    "https://placehold.co/64x64/1A1A1A/FFFFFF?text=4",
+    "/john-doe.png",
+    "/jane-doe.png",
+    "/john-doe.png",
+    "/jane-doe.png",
   ],
   rating: 4.3,
   label: "4.3/5 Rated by 300+ Professionals",
 };
 
-const PROJECT_IMAGE = "https://placehold.co/520x410/0A0A0A/FF5A00?text=Project";
+const PROJECT_IMAGE = [
+  "/featured-project-1.png", "/featured-project-2.png", "/featured-project-3.png", "/featured-project-4.png", "/featured-project-5.png", "/featured-project-6.png","/featured-project-1.png", "/featured-project-2.png", "/featured-project-3.png", "/featured-project-4.png", "/featured-project-5.png", "/featured-project-6.png",
+];
 
 export const projects = [
   {
@@ -67,7 +73,7 @@ export const projects = [
       "The Grand Estate is a luxurious residential development featuring 12 bespoke homes, each with its own unique design and premium finishes throughout.",
     location: "Upper Macungie Township, PA",
     tag: "Movie theater",
-    image: PROJECT_IMAGE,
+    image: PROJECT_IMAGE[0],
     imageAlt: "Stone and timber luxury house",
     href: "/projects/the-grand-estate",
   },
@@ -78,7 +84,7 @@ export const projects = [
       "The Business Hub is a state-of-the-art commercial office space designed to meet the needs of modern businesses with flexible floor plans and smart systems.",
     location: "Upper Macungie Township, PA",
     tag: "High-speed Wi-Fi",
-    image: PROJECT_IMAGE,
+    image: PROJECT_IMAGE[1],
     imageAlt: "Glass office building",
     href: "/projects/the-business-hub",
   },
@@ -89,7 +95,7 @@ export const projects = [
       "The Village is a community development featuring a mix of residential and commercial spaces, designed around shared green space and walkability.",
     location: "Upper Macungie Township, PA",
     tag: "Green spaces",
-    image: PROJECT_IMAGE,
+    image: PROJECT_IMAGE[2],
     imageAlt: "Apartment complex with pool",
     href: "/projects/the-village",
   },
@@ -100,7 +106,7 @@ export const projects = [
       "A second phase of The Grand Estate, adding 8 more bespoke homes with the same commitment to design and premium finishes throughout.",
     location: "Upper Macungie Township, PA",
     tag: "Movie theater",
-    image: PROJECT_IMAGE,
+    image: PROJECT_IMAGE[3],
     imageAlt: "Stone and timber luxury house",
     href: "/projects/the-grand-estate-ii",
   },
@@ -111,7 +117,7 @@ export const projects = [
       "An expansion of The Business Hub, offering additional commercial office space with flexible floor plans and smart building systems.",
     location: "Upper Macungie Township, PA",
     tag: "High-speed Wi-Fi",
-    image: PROJECT_IMAGE,
+    image: PROJECT_IMAGE[4],
     imageAlt: "Glass office building",
     href: "/projects/the-business-hub-ii",
   },
@@ -122,7 +128,7 @@ export const projects = [
       "A companion development to The Village, featuring additional residential units centered around a shared community courtyard.",
     location: "Upper Macungie Township, PA",
     tag: "Green spaces",
-    image: PROJECT_IMAGE,
+    image: PROJECT_IMAGE[5],
     imageAlt: "Apartment complex with pool",
     href: "/projects/the-village-commons",
   },
@@ -133,7 +139,7 @@ export const projects = [
       "The final phase of The Grand Estate, rounding out the development with 6 additional bespoke homes and private landscaped gardens.",
     location: "Upper Macungie Township, PA",
     tag: "Movie theater",
-    image: PROJECT_IMAGE,
+    image: PROJECT_IMAGE[6],
     imageAlt: "Stone and timber luxury house",
     href: "/projects",
   },
@@ -144,7 +150,7 @@ export const projects = [
       "A third commercial tower joining The Business Hub campus, built to the same modern standard with added rooftop amenities.",
     location: "Upper Macungie Township, PA",
     tag: "High-speed Wi-Fi",
-    image: PROJECT_IMAGE,
+    image: PROJECT_IMAGE[7],
     imageAlt: "Glass office building",
     href: "/projects",
   },
@@ -155,13 +161,13 @@ export const projects = [
       "The Village Heights brings additional residential and commercial space to the development, with elevated views over the shared green space.",
     location: "Upper Macungie Township, PA",
     tag: "Green spaces",
-    image: PROJECT_IMAGE,
+    image: PROJECT_IMAGE[8],
     imageAlt: "Apartment complex with pool",
     href: "/projects",
   },
 ];
 
-const SERVICE_IMAGE = "https://placehold.co/520x410/0A0A0A/FF5A00?text=Service";
+const SERVICE_IMAGE = ["/services.png", "/featured-project-1.png", "/featured-project-2.png", "/featured-project-3.png", "/featured-project-4.png", "/featured-project-5.png", "/featured-project-6.png"];
 
 export const servicesByCategory = {
   residential: [
@@ -170,7 +176,7 @@ export const servicesByCategory = {
       title: "Custom Homes",
       description:
         "We design and build custom homes that reflect your personal style and meet your specific needs.",
-      image: SERVICE_IMAGE,
+      image: SERVICE_IMAGE[0],
       imageAlt: "Night-lit modern apartment block",
       href: "/services/residential-construction",
     },
@@ -179,7 +185,7 @@ export const servicesByCategory = {
       title: "Community Dev",
       description:
         "We develop and manage community projects, including single-family homes, townhomes, and condominiums.",
-      image: SERVICE_IMAGE,
+      image: SERVICE_IMAGE[1],
       imageAlt: "Night-lit modern apartment block",
       href: "/services/residential-construction",
     },
@@ -188,7 +194,7 @@ export const servicesByCategory = {
       title: "Renovations",
       description:
         "We specialize in residential renovations, from minor updates to major overhauls.",
-      image: SERVICE_IMAGE,
+      image: SERVICE_IMAGE[2],
       imageAlt: "Night-lit modern apartment block",
       href: "/services/residential-construction",
     },
@@ -200,7 +206,7 @@ export const servicesByCategory = {
       // TODO: confirm copy
       description:
         "We manage tenant relations end to end, from leasing and move-in to day-to-day support.",
-      image: SERVICE_IMAGE,
+      image: SERVICE_IMAGE[3],
       imageAlt: "Night-lit modern apartment block",
       href: "/services/property-management",
     },
@@ -210,7 +216,7 @@ export const servicesByCategory = {
       // TODO: confirm copy
       description:
         "Our in-house maintenance teams keep every property we manage running smoothly year round.",
-      image: SERVICE_IMAGE,
+      image: SERVICE_IMAGE[4],
       imageAlt: "Night-lit modern apartment block",
       href: "/services/property-management",
     },
@@ -220,7 +226,7 @@ export const servicesByCategory = {
       // TODO: confirm copy
       description:
         "We provide transparent, detailed reporting so owners always know how their portfolio is performing.",
-      image: SERVICE_IMAGE,
+      image: SERVICE_IMAGE[5],
       imageAlt: "Night-lit modern apartment block",
       href: "/services/property-management",
     },
@@ -232,7 +238,7 @@ export const servicesByCategory = {
       // TODO: confirm copy
       description:
         "We deliver modern office build-outs designed around how your business actually works.",
-      image: SERVICE_IMAGE,
+      image: SERVICE_IMAGE[6],
       imageAlt: "Night-lit modern apartment block",
       href: "/services/commercial-construction",
     },
@@ -242,7 +248,7 @@ export const servicesByCategory = {
       // TODO: confirm copy
       description:
         "From concept to opening day, we build retail spaces that are ready for customers.",
-      image: SERVICE_IMAGE,
+      image: SERVICE_IMAGE[5],
       imageAlt: "Night-lit modern apartment block",
       href: "/services/commercial-construction",
     },
@@ -252,7 +258,7 @@ export const servicesByCategory = {
       // TODO: confirm copy
       description:
         "We plan and build mixed-use developments that bring together commercial and residential space.",
-      image: SERVICE_IMAGE,
+      image: SERVICE_IMAGE[2],
       imageAlt: "Night-lit modern apartment block",
       href: "/services/commercial-construction",
     },
@@ -264,7 +270,7 @@ export const servicesByCategory = {
       // TODO: confirm copy
       description:
         "We handle site planning and entitlements to get your project ready to break ground.",
-      image: SERVICE_IMAGE,
+      image: SERVICE_IMAGE[0],
       imageAlt: "Night-lit modern apartment block",
       href: "/services/development-services",
     },
@@ -274,7 +280,7 @@ export const servicesByCategory = {
       // TODO: confirm copy
       description:
         "Our development team manages ground-up construction from the first shovel to final walkthrough.",
-      image: SERVICE_IMAGE,
+      image: SERVICE_IMAGE[1],
       imageAlt: "Night-lit modern apartment block",
       href: "/services/development-services",
     },
@@ -284,7 +290,7 @@ export const servicesByCategory = {
       // TODO: confirm copy
       description:
         "We partner with investors on new developments from initial feasibility through delivery.",
-      image: SERVICE_IMAGE,
+      image: SERVICE_IMAGE[2],
       imageAlt: "Night-lit modern apartment block",
       href: "/services/development-services",
     },
@@ -303,10 +309,10 @@ export const testimonials = [
     id: "t1",
     quote:
       "Pinnacle's attention to detail and commitment to excellence is unparalleled. Their team is professional, courteous, and always willing to go the extra mile.",
-    name: "Emily J. Smith",
+    name: "Jane Doe",
     role: "Owner",
     company: "Smith & Co.",
-    avatar: "https://placehold.co/136x136/1A1A1A/FFFFFF?text=E",
+    avatar: "/jane-doe.png",
   },
   {
     id: "t2",
@@ -315,7 +321,7 @@ export const testimonials = [
     name: "David L. Lee",
     role: "CEO",
     company: "Lee Enterprises",
-    avatar: "https://placehold.co/136x136/1A1A1A/FFFFFF?text=D",
+    avatar: "/john-doe.png",
   },
   {
     id: "t4",
@@ -325,7 +331,7 @@ export const testimonials = [
     name: "Emily J. Smith",
     role: "Project Manager",
     company: "TODO Company",
-    avatar: "https://placehold.co/136x136/1A1A1A/FFFFFF?text=4",
+    avatar: "/emily-smith.png",
     desktopOnly: true,
   },
   {
@@ -335,13 +341,13 @@ export const testimonials = [
     name: "Sarah K. Johnson",
     role: "Project Manager",
     company: "Johnson Construction",
-    avatar: "https://placehold.co/136x136/1A1A1A/FFFFFF?text=S",
+    avatar: "/sarah-K.png",
   },
 ];
 
 // The Homepage's Latest News section now reuses the real data/blog.js
 // posts catalog directly (see components/sections/LatestNews.jsx) instead
-// of a separate placeholder list, so every card links to a real page.
+// of a separate placeholder list, so every card links to a real page, shey you hear>>>>>>>>>>>>>>????????????????.
 
 export const faqs = [
   {
@@ -371,8 +377,12 @@ export const faqs = [
 ];
 
 export const ctaBanner = {
-  cta: "View our projects",
+  titleLine1: "Let’s Build Something",
+  titleLine2: "Extraordinary Together",
+  cta: { label: "View our projects", href: "/projects" },
 };
+
+export const footerCopyright = "@{year} Pinnacle. All Rights Reserved.";
 
 export const footerColumns = [
   {

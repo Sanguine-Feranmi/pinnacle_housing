@@ -1,7 +1,8 @@
 // All Projects listing + detail copy, map pins and filter options.
 
-const PROJECT_IMAGE = "https://placehold.co/900x680/0A0A0A/FF5A00?text=Project";
-const HERO_IMAGE = "https://placehold.co/1400x740/0A0A0A/FF5A00?text=Project+Hero";
+const PROJECT_IMAGE = [
+  "/featured-project-1.png", "/featured-project-2.png", "/featured-project-3.png", "/featured-project-4.png", "/featured-project-5.png", "/featured-project-6.png","/featured-project-1.png", "/featured-project-2.png", "/featured-project-3.png", "/featured-project-4.png", "/featured-project-5.png", "/featured-project-6.png",
+];
 const ARTICLE_IMAGE = "https://placehold.co/900x500/0A0A0A/FF5A00?text=Project";
 
 export const locations = [
@@ -29,12 +30,12 @@ const UPPER_MACUNGIE_VALUE = "upper-macungie";
 
 // Minimal placeholder detail content for every project besides the-grand-estate.
 // TODO: confirm real copy for each project's detail page
-function placeholderDetails(title, description, category) {
+function placeholderDetails(title, description, category, heroImage) {
   return {
     category,
     address: "123 Luxury Lane",
     intro: description,
-    heroImage: HERO_IMAGE,
+    heroImage,
     heroImageAlt: `${title} exterior`,
     amenities: ["Private parking", "Gated community"],
     sections: [
@@ -59,7 +60,7 @@ export const projects = [
     tag: "Movie theater",
     type: "residential",
     costRange: "over-1m",
-    image: PROJECT_IMAGE,
+    image: PROJECT_IMAGE[0],
     imageAlt: "Stone and timber luxury house",
     pin: { base: { x: 60.2, y: 50.1 }, md: { x: 55.8, y: 46.6 }, lg: { x: 8.2, y: 50.6 } },
 
@@ -67,7 +68,7 @@ export const projects = [
     address: "123 Luxury Lane",
     intro:
       "The Grand Estate is a stunning residential development featuring 12 custom-built homes, each with its own unique design and high-end amenities. Nestled in a picturesque setting, this community offers residents a truly luxurious living experience.",
-    heroImage: HERO_IMAGE,
+    heroImage: PROJECT_IMAGE[0],
     heroImageAlt: "The Grand Estate exterior",
     amenities: [
       "Private movie theater",
@@ -170,13 +171,14 @@ export const projects = [
     tag: "High-speed Wi-Fi",
     type: "commercial",
     costRange: "over-1m",
-    image: PROJECT_IMAGE,
+    image: PROJECT_IMAGE[1],
     imageAlt: "Glass office building",
     pin: { base: { x: 27.7, y: 34.5 }, md: { x: 33.7, y: 33.4 }, lg: { x: 30.6, y: 25.6 } },
     ...placeholderDetails(
       "The Business Hub",
       "The Business Hub is a state-of-the-art commercial office space designed to meet the needs of modern businesses with flexible floor plans and smart systems.",
-      "Commercial Development"
+      "Commercial Development",
+      PROJECT_IMAGE[1]
     ),
   },
   {
@@ -190,13 +192,14 @@ export const projects = [
     tag: "Green spaces",
     type: "mixed-use",
     costRange: "500k-1m",
-    image: PROJECT_IMAGE,
+    image: PROJECT_IMAGE[2],
     imageAlt: "Apartment complex with pool",
     pin: { base: null, md: { x: 85.7, y: 60.3 }, lg: { x: 80.4, y: 63.3 } },
     ...placeholderDetails(
       "The Village",
       "The Village is a community development featuring a mix of residential and commercial spaces, designed around shared green space and walkability.",
-      "Mixed-Use Development"
+      "Mixed-Use Development",
+      PROJECT_IMAGE[2]
     ),
   },
   {
@@ -210,13 +213,14 @@ export const projects = [
     tag: "Movie theater",
     type: "residential",
     costRange: "over-1m",
-    image: PROJECT_IMAGE,
+    image: PROJECT_IMAGE[3],
     imageAlt: "Rooftop terrace lounge overlooking city towers",
     pin: { base: null, md: { x: 17.5, y: 59.4 }, lg: { x: 58.3, y: 46.8 } },
     ...placeholderDetails(
       "The Skyline",
       "The Skyline is a stunning condominium development featuring 20 high-end units with breathtaking views of the surrounding countryside.",
-      "Residential Development"
+      "Residential Development",
+      PROJECT_IMAGE[3]
     ),
   },
   {
@@ -230,13 +234,14 @@ export const projects = [
     tag: "High-speed Wi-Fi",
     type: "mixed-use",
     costRange: "500k-1m",
-    image: PROJECT_IMAGE,
+    image: PROJECT_IMAGE[4],
     imageAlt: "Restored brick industrial building with a courtyard café",
     pin: { base: { x: 57.7, y: 78.4 }, md: { x: 55.0, y: 79.0 }, lg: { x: 53.2, y: 86.4 } },
     ...placeholderDetails(
       "The Old Mill",
       "A historic renovation project that has transformed a former industrial site into a vibrant, mixed-use development with retail, offices and residences.",
-      "Mixed-Use Development"
+      "Mixed-Use Development",
+      PROJECT_IMAGE[4]
     ),
   },
   {
@@ -251,13 +256,14 @@ export const projects = [
     tag: "Green spaces",
     type: "mixed-use",
     costRange: "500k-1m",
-    image: PROJECT_IMAGE,
+    image: PROJECT_IMAGE[5],
     imageAlt: "Landscaped residential courtyard garden",
     pin: null,
     ...placeholderDetails(
       "The Village",
       "The Village is a community development featuring a mix of residential and commercial spaces, designed around shared green space and walkability.",
-      "Mixed-Use Development"
+      "Mixed-Use Development",
+      PROJECT_IMAGE[5]
     ),
   },
   {
@@ -272,13 +278,14 @@ export const projects = [
     tag: "Movie theater",
     type: "residential",
     costRange: "over-1m",
-    image: PROJECT_IMAGE,
+    image: PROJECT_IMAGE[6],
     imageAlt: "Stone and timber luxury house",
     pin: null,
     ...placeholderDetails(
       "The Grand Estate II",
       "A second phase of The Grand Estate, adding 8 more bespoke homes with the same commitment to design and premium finishes throughout.",
-      "Residential Development"
+      "Residential Development",
+      PROJECT_IMAGE[6]
     ),
   },
   {
@@ -293,13 +300,14 @@ export const projects = [
     tag: "High-speed Wi-Fi",
     type: "commercial",
     costRange: "over-1m",
-    image: PROJECT_IMAGE,
+    image: PROJECT_IMAGE[7],
     imageAlt: "Glass office building",
     pin: null,
     ...placeholderDetails(
       "The Business Hub II",
       "An expansion of The Business Hub, offering additional commercial office space with flexible floor plans and smart building systems.",
-      "Commercial Development"
+      "Commercial Development",
+      PROJECT_IMAGE[7]
     ),
   },
   {
@@ -314,13 +322,14 @@ export const projects = [
     tag: "Green spaces",
     type: "mixed-use",
     costRange: "500k-1m",
-    image: PROJECT_IMAGE,
+    image: PROJECT_IMAGE[8],
     imageAlt: "Apartment complex with pool",
     pin: null,
     ...placeholderDetails(
       "The Village Commons",
       "A companion development to The Village, featuring additional residential units centered around a shared community courtyard.",
-      "Mixed-Use Development"
+      "Mixed-Use Development",
+      PROJECT_IMAGE[8]
     ),
   },
   {
@@ -335,13 +344,14 @@ export const projects = [
     tag: "Movie theater",
     type: "residential",
     costRange: "over-1m",
-    image: PROJECT_IMAGE,
+    image: PROJECT_IMAGE[1],
     imageAlt: "Rooftop terrace lounge overlooking city towers",
     pin: null,
     ...placeholderDetails(
       "The Skyline II",
       "A second tower joining The Skyline, with the same high-end finishes and sweeping countryside views.",
-      "Residential Development"
+      "Residential Development",
+      PROJECT_IMAGE[1]
     ),
   },
   {
@@ -356,13 +366,14 @@ export const projects = [
     tag: "High-speed Wi-Fi",
     type: "mixed-use",
     costRange: "500k-1m",
-    image: PROJECT_IMAGE,
+    image: PROJECT_IMAGE[6],
     imageAlt: "Restored brick industrial building with a courtyard café",
     pin: null,
     ...placeholderDetails(
       "The Old Mill Annex",
       "An annex building joining The Old Mill, continuing the same historic-industrial renovation approach.",
-      "Mixed-Use Development"
+      "Mixed-Use Development",
+      PROJECT_IMAGE[6]
     ),
   },
 ];

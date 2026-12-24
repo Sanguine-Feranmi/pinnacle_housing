@@ -18,7 +18,7 @@ export default function TestimonialCard({ testimonial, className }) {
           {testimonial.quote}
         </blockquote>
         <figcaption className="mt-6 text-xs text-ink">
-          - {testimonial.name}, {testimonial.role}, {testimonial.company}
+          - {[testimonial.name, testimonial.role, testimonial.company].filter(Boolean).join(", ")}
         </figcaption>
       </div>
     </figure>

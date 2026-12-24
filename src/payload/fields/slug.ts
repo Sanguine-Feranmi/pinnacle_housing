@@ -24,8 +24,11 @@ export function slugField(sourceField = "title"): Field {
       }
       return true;
     },
+    label: "Web address",
     admin: {
       position: "sidebar",
+      description:
+        "The last part of the page link. Filled in for you when you save. Changing it later breaks links people already have.",
     },
     hooks: {
       beforeValidate: [

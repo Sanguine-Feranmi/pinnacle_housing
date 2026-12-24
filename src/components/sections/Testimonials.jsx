@@ -2,9 +2,8 @@ import Container from "@/components/shared/Container";
 import StackedDiamonds from "@/components/shared/icons/StackedDiamonds";
 import RatingSummary from "@/components/shared/RatingSummary";
 import TestimonialCard from "@/components/cards/TestimonialCard";
-import { testimonials, ratingSummary } from "@/data/homepage";
 
-export default function Testimonials() {
+export default function Testimonials({ heading, testimonials, rating: ratingSummary }) {
   return (
     <section
       id="testimonials"
@@ -14,13 +13,12 @@ export default function Testimonials() {
       <Container>
         <div className="flex items-center justify-center gap-3">
           <h2 id="testimonials-heading" className="font-display text-2xl font-bold text-white md:text-4xl lg:text-5xl">
-            What Our Clients Say
+            {heading.title}
           </h2>
           <StackedDiamonds />
         </div>
         <p className="mx-auto mt-4 max-w-[460px] text-sm text-ink">
-          At Pinnacle, we&apos;re not just building structures - we&apos;re building relationships. Here&apos;s what
-          some of our satisfied clients have to say about their experience with us.
+          {heading.description}
         </p>
         <RatingSummary
           avatars={ratingSummary.avatars}

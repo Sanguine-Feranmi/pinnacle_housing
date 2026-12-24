@@ -7,7 +7,7 @@ import SliderControls from "@/components/shared/SliderControls";
 import HourglassIcon from "@/components/shared/icons/HourglassIcon";
 import TeamMemberCard from "@/components/cards/TeamMemberCard";
 import { Carousel, CarouselContent, CarouselItem } from "@/components/ui/carousel";
-import { team as defaultTeam } from "@/data/about";
+import LastWordBreak from "@/components/shared/LastWordBreak";
 
 const OPTIONS = {
   slidesToScroll: 1,
@@ -16,7 +16,7 @@ const OPTIONS = {
   },
 };
 
-export default function Team({ team = defaultTeam }) {
+export default function Team({ heading, members }) {
   const [api, setApi] = useState(null);
   const [selected, setSelected] = useState(0);
   const [total, setTotal] = useState(1);
@@ -40,17 +40,13 @@ export default function Team({ team = defaultTeam }) {
           id="team-heading"
           align="center-lg"
           icon={<HourglassIcon />}
-          title={
-            <>
-              Our experienced<br className="md:hidden" /> team
-            </>
-          }
-          description={team.description}
+          title={<LastWordBreak text={heading.title} />}
+          description={heading.description}
         />
 
         <Carousel setApi={setApi} opts={OPTIONS} className="mt-12">
           <CarouselContent>
-            {team.members.map((member) => (
+            {members.map((member) => (
               <CarouselItem key={member.id} className="basis-full md:basis-[58%] lg:basis-1/3">
                 <TeamMemberCard member={member} />
               </CarouselItem>

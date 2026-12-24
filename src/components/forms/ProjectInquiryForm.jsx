@@ -16,7 +16,7 @@ import IconField from "@/components/forms/IconField";
 import PhoneField from "@/components/forms/PhoneField";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
 import { ALL_FIELDS, createInquirySchema, inquiryDefaultValues } from "@/lib/validation/inquirySchema";
-import { budgets, locations, services } from "@/data/formOptions";
+import { useSite } from "@/lib/content/SiteContext";
 
 const FIELD_CLASS =
   "h-11 w-full rounded-md border border-[#2A2A2A] bg-black pr-3 pl-10 text-sm text-white placeholder:text-[#BFBFBF] transition-colors duration-150 focus-visible:border-brand focus-visible:ring-1 focus-visible:ring-brand aria-invalid:border-red-500";
@@ -24,7 +24,10 @@ const FIELD_CLASS =
 const SELECT_TRIGGER_CLASS =
   "h-11 w-full justify-between rounded-md border border-[#2A2A2A] bg-black pr-3 pl-10 text-sm text-white hover:bg-black data-placeholder:text-[#BFBFBF] focus-visible:border-brand focus-visible:ring-1 focus-visible:ring-brand aria-invalid:border-red-500";
 
+const SUBMIT_ERROR = "Something went wrong submitting your inquiry. Please try again.";
+
 export default function ProjectInquiryForm({ defaultService = "", fields = ALL_FIELDS, variant = "full", source }) {
+  const { budgets, locations, services } = useSite();
   const [status, setStatus] = useState("idle"); // idle | submitting | success
   const [submitError, setSubmitError] = useState(null);
 
@@ -44,16 +47,23 @@ export default function ProjectInquiryForm({ defaultService = "", fields = ALL_F
     setSubmitError(null);
     setStatus("submitting");
     try {
-      const res = await fetch("/api/inquiries", {
+      const res = await fetch("/api/forms/inquiry", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(source ? { ...values, source } : values),
+        body: JSON.stringify({ ...values, source: source ?? "services-page", sourcePath: window.location.pathname }),
       });
-      if (!res.ok) throw new Error("Request failed");
+      if (!res.ok) {
+        const { errors, message } = await res.json().catch(() => ({}));
+        const invalid = Object.entries(errors ?? {}).filter(([name]) => fields.includes(name));
+        invalid.forEach(([name, text], i) => form.setError(name, { message: text }, { shouldFocus: i === 0 }));
+        setStatus("idle");
+        if (invalid.length === 0) setSubmitError(message ?? SUBMIT_ERROR);
+        return;
+      }
       setStatus("success");
     } catch {
       setStatus("idle");
-      setSubmitError("Something went wrong submitting your inquiry. Please try again.");
+      setSubmitError(SUBMIT_ERROR);
     }
   }
 
@@ -104,7 +114,7 @@ export default function ProjectInquiryForm({ defaultService = "", fields = ALL_F
           name="phone"
           render={({ field, fieldState }) => (
             <FormItem>
-              <FormLabel className="sr-only">Phone</FormLabel>
+              <FormLabel htmlFor={field.name} className="sr-only">Phone</FormLabel>
               <PhoneField
                 countryCode={countryField.value}
                 onCountryCodeChange={countryField.onChange}
@@ -153,7 +163,7 @@ export default function ProjectInquiryForm({ defaultService = "", fields = ALL_F
         <FormItem>
           <FormLabel className="sr-only">Select budget</FormLabel>
           <IconField icon={Wallet}>
-            <Select value={field.value || undefined} onValueChange={field.onChange}>
+            <Select items={budgets} value={field.value || null} onValueChange={field.onChange}>
               <FormControl>
                 <SelectTrigger className={SELECT_TRIGGER_CLASS}>
                   <SelectValue placeholder="Select budget" />
@@ -184,7 +194,7 @@ export default function ProjectInquiryForm({ defaultService = "", fields = ALL_F
         <FormItem className={compact ? "md:hidden" : undefined}>
           <FormLabel className="sr-only">Preferred Location</FormLabel>
           <IconField icon={Flag}>
-            <Select value={field.value || undefined} onValueChange={field.onChange}>
+            <Select items={locations} value={field.value || null} onValueChange={field.onChange}>
               <FormControl>
                 <SelectTrigger className={SELECT_TRIGGER_CLASS}>
                   <SelectValue placeholder="Preferred Location" />
@@ -213,7 +223,7 @@ export default function ProjectInquiryForm({ defaultService = "", fields = ALL_F
         <FormItem>
           <FormLabel className="sr-only">Service you are interested in</FormLabel>
           <IconField icon={BriefcaseBusiness}>
-            <Select value={field.value || undefined} onValueChange={field.onChange}>
+            <Select items={services} value={field.value || null} onValueChange={field.onChange}>
               <FormControl>
                 <SelectTrigger className={SELECT_TRIGGER_CLASS}>
                   <SelectValue placeholder="Service you are interested in" />
@@ -258,6 +268,18 @@ export default function ProjectInquiryForm({ defaultService = "", fields = ALL_F
           <FormMessage />
         </FormItem>
       )}
+    />
+  );
+
+  // Hidden from people; bots that fill in every field give themselves away.
+  const honeypot = (
+    <input
+      type="text"
+      tabIndex={-1}
+      autoComplete="off"
+      aria-hidden="true"
+      className="absolute left-[-9999px] size-px"
+      {...form.register("website")}
     />
   );
 
@@ -366,6 +388,7 @@ export default function ProjectInquiryForm({ defaultService = "", fields = ALL_F
               </p>
             )}
 
+            {honeypot}
             {consentAndSubmit}
           </div>
         </form>
@@ -391,6 +414,7 @@ export default function ProjectInquiryForm({ defaultService = "", fields = ALL_F
             </p>
           )}
 
+          {honeypot}
           {consentAndSubmit}
         </div>
       </form>

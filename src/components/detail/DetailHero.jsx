@@ -5,6 +5,7 @@ import { cn } from "@/lib/utils";
 
 // Shared hero for the Project Details and Blog Details pages. `meta` is a
 // caller-provided node (the Project category/address row, or PostMeta).
+// `imageArc` adds the desktop-only arc behind the main image's right edge.
 export default function DetailHero({
   backLinkHref,
   backLinkLabel,
@@ -14,6 +15,7 @@ export default function DetailHero({
   meta,
   heroImage,
   heroImageAlt,
+  imageArc = false,
   imageAspectClassName = "aspect-[1.27/1] md:aspect-[1.55/1] lg:aspect-[1.9/1]",
 }) {
   return (
@@ -24,6 +26,13 @@ export default function DetailHero({
       />
       <WireArcs className="top-0 right-0 z-0 h-[360px] w-[70%]" stroke="#FF5A00" opacity={0.4} />
       <WireArcs className="top-0 right-0 z-0 hidden h-[260px] w-[35%] lg:block" stroke="#FF5A00" opacity={0.3} />
+      {imageArc && (
+        <WireArcs
+          className="right-0 bottom-[12%] z-0 hidden h-[240px] w-[30%] lg:block"
+          stroke="#FF5A00"
+          opacity={0.4}
+        />
+      )}
 
       <Container className="relative z-10">
         <BackLink href={backLinkHref} label={backLinkLabel} />

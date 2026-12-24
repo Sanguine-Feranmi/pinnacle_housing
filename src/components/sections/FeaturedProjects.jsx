@@ -9,7 +9,6 @@ import SliderControls from "@/components/shared/SliderControls";
 import SlashBar from "@/components/shared/icons/SlashBar";
 import ProjectCard from "@/components/cards/ProjectCard";
 import { Carousel, CarouselContent, CarouselItem } from "@/components/ui/carousel";
-import { projects as defaultProjects } from "@/data/homepage";
 
 const OPTIONS = {
   slidesToScroll: 1,
@@ -18,7 +17,7 @@ const OPTIONS = {
   },
 };
 
-export default function FeaturedProjects({ projects = defaultProjects }) {
+export default function FeaturedProjects({ heading, projects }) {
   const [api, setApi] = useState(null);
   const [selected, setSelected] = useState(0);
   const [total, setTotal] = useState(1);
@@ -41,8 +40,8 @@ export default function FeaturedProjects({ projects = defaultProjects }) {
         <SectionHeader
           id="projects-heading"
           icon={<SlashBar />}
-          title="Featured Projects"
-          description="we've built a reputation for delivering exceptional results and exceeding our clients' expectations. From luxurious residential homes to state-of-the-art commercial properties, our team of experts is dedicated to bringing your vision to life."
+          title={heading.title}
+          description={heading.description}
           action={
             <Link href="/projects" className={buttonClassName({ variant: "dark" })}>
               View all Projects

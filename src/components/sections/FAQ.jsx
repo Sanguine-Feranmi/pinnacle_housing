@@ -1,10 +1,9 @@
 import Container from "@/components/shared/Container";
 import BoneDots from "@/components/shared/icons/BoneDots";
 import FaqItem from "@/components/cards/FaqItem";
-import { faqs } from "@/data/homepage";
 import { cn } from "@/lib/utils";
 
-export default function FAQ({ className = "py-16 md:py-20 lg:py-28" }) {
+export default function FAQ({ title, faqs, className = "py-16 md:py-20 lg:py-28" }) {
   return (
     <section id="faq" aria-labelledby="faq-heading" className={cn("scroll-mt-20 bg-black", className)}>
       <Container>
@@ -14,7 +13,7 @@ export default function FAQ({ className = "py-16 md:py-20 lg:py-28" }) {
             id="faq-heading"
             className="font-display text-2xl font-bold text-white md:text-4xl md:leading-tight lg:text-5xl"
           >
-            Frequently Asked Questions
+            {title}
           </h2>
         </div>
 

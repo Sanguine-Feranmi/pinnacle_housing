@@ -1,44 +1,41 @@
 import type { Metadata } from "next";
+import { draftMode } from "next/headers";
 import { notFound } from "next/navigation";
 import ProjectDetailsPage from "@/pages-components/ProjectDetailsPage";
-import { projects } from "@/data/projects";
-import { getProjectBySlug } from "@/lib/api/projects";
+import { getContent, getDraft } from "@/lib/content";
+import { selectRelatedProjects } from "@/lib/api/projects";
 
-export function generateStaticParams() {
-  return projects.map((project) => ({ slug: project.slug }));
+export async function generateStaticParams() {
+  const projects = await getContent("projects");
+  // Next.js needs at least one page to build; with nothing published, this
+  // one simply answers "not found".
+  return projects.length ? projects.map(({ slug }) => ({ slug })) : [{ slug: "none" }];
 }
 
-// All slugs are enumerated above, but this project's `cacheComponents`
-// experimental flag still treats any `params`/data access inside the page
-// as dynamic unless caching is set up for it. Since there's no real network
-// dependency here (data/projects.js), a blocking render is the simplest fix.
+// Reading `params` counts as dynamic under `cacheComponents`. The content is
+// cached, so there is nothing slow to stream behind a fallback: block instead.
 export const instant = false;
 
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ slug: string }>;
-}): Promise<Metadata> {
-  const { slug } = await params;
-  const project = await getProjectBySlug(slug);
+async function load(slug: string) {
+  const { isEnabled } = await draftMode();
+  const draft = isEnabled ? await getDraft("projects", slug) : null;
+  return draft ?? (await getContent("projects")).find((project) => project.slug === slug);
+}
 
-  if (!project) {
-    return { title: "Project Not Found | Pinnacle" };
-  }
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const project = await load((await params).slug);
+  if (!project) return { title: "Project Not Found | Pinnacle" };
 
-  return {
-    title: `${project.title} | Pinnacle Projects`,
-    description: project.intro,
-  };
+  const title = project.seo?.title ?? `${project.title} | Pinnacle Projects`;
+  const description = project.seo?.description ?? project.intro;
+  const images = project.seo?.image ? [project.seo.image] : undefined;
+  return { title, description, openGraph: { title, description, images } };
 }
 
 export default async function Page({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const project = await getProjectBySlug(slug);
+  const project = await load(slug);
+  if (!project) notFound();
 
-  if (!project) {
-    notFound();
-  }
-
-  return <ProjectDetailsPage project={project} />;
+  return <ProjectDetailsPage project={project} related={selectRelatedProjects(await getContent("projects"), slug, 3)} />;
 }

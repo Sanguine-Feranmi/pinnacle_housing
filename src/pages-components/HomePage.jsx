@@ -7,16 +7,18 @@ import LatestNews from "@/components/sections/LatestNews";
 import FAQ from "@/components/sections/FAQ";
 import CtaBanner from "@/components/sections/CtaBanner";
 
-export default function HomePage() {
+export default function HomePage({ content, projects, services, testimonials, posts, faqs }) {
+  const { sections } = content;
+
   return (
     <>
-      <Hero />
-      <AboutBanner />
-      <FeaturedProjects />
-      <Services />
-      <Testimonials />
-      <LatestNews />
-      <FAQ />
+      <Hero hero={content.hero} />
+      <AboutBanner banner={content.aboutBanner} rating={content.rating} />
+      <FeaturedProjects heading={sections.projects} projects={projects} />
+      <Services heading={sections.services} services={services} />
+      <Testimonials heading={sections.testimonials} testimonials={testimonials} rating={content.rating} />
+      <LatestNews heading={sections.news} news={posts} />
+      <FAQ title={sections.faq.title} faqs={faqs} />
       <CtaBanner />
     </>
   );

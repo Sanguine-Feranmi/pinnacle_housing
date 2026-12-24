@@ -1,6 +1,8 @@
-import { redirect } from "next/navigation";
-import { defaultServiceSlug } from "@/data/services";
+import { notFound, redirect } from "next/navigation";
+import { getContent } from "@/lib/content";
 
-export default function Page() {
-  redirect(`/services/${defaultServiceSlug}`);
+export default async function Page() {
+  const [first] = await getContent("services");
+  if (!first) notFound();
+  redirect(`/services/${first.slug}`);
 }

@@ -5,9 +5,8 @@ import Link from "next/link";
 import { buttonClassName } from "@/components/ui/button";
 import Container from "@/components/shared/Container";
 import WireArcs from "@/components/shared/WireArcs";
-import { notFound } from "@/data/notFound";
 
-export default function NotFoundHero() {
+export default function NotFoundHero({ content: notFound }) {
   const headingRef = useRef(null);
 
   useEffect(() => {

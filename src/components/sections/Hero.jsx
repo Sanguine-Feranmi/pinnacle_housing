@@ -3,9 +3,10 @@ import { buttonClassName } from "@/components/ui/button";
 import Container from "@/components/shared/Container";
 import WireArcs from "@/components/shared/WireArcs";
 import FloatingReviewCard from "@/components/shared/FloatingReviewCard";
-import { hero } from "@/data/homepage";
 
-export default function Hero() {
+export default function Hero({ hero }) {
+  const [firstReview, secondReview] = hero.reviews;
+
   return (
     <section className="relative overflow-hidden bg-black pt-12 pb-0 lg:min-h-[640px] lg:py-0">
       <div
@@ -26,11 +27,11 @@ export default function Hero() {
           </h1>
           <p className="mt-6 max-w-[460px] text-sm leading-relaxed text-ink lg:text-base">{hero.description}</p>
           <div className="mt-10 flex flex-wrap gap-3 lg:gap-6">
-            <Link href="/contact#inquiry" className={buttonClassName({ variant: "primary" })}>
-              Schedule a Call
+            <Link href={hero.primaryCta.href} className={buttonClassName({ variant: "primary" })}>
+              {hero.primaryCta.label}
             </Link>
-            <Link href="/projects" className={buttonClassName({ variant: "dark" })}>
-              View Our Projects
+            <Link href={hero.secondaryCta.href} className={buttonClassName({ variant: "dark" })}>
+              {hero.secondaryCta.label}
             </Link>
           </div>
         </div>
@@ -43,14 +44,18 @@ export default function Hero() {
             fetchPriority="high"
             className="absolute bottom-0 left-1/2 h-full w-auto -translate-x-1/2 object-contain lg:left-auto lg:right-0 lg:translate-x-0"
           />
-          <FloatingReviewCard
-            review={hero.reviews[0]}
-            className="absolute top-[6%] right-0 md:top-[18%] lg:top-[18%]"
-          />
-          <FloatingReviewCard
-            review={hero.reviews[1]}
-            className="absolute bottom-[8%] left-0 md:bottom-[12%] md:left-[4%] lg:bottom-[12%] lg:left-[-8%]"
-          />
+          {firstReview && (
+            <FloatingReviewCard
+              review={firstReview}
+              className="absolute top-[6%] right-0 md:top-[18%] lg:top-[18%]"
+            />
+          )}
+          {secondReview && (
+            <FloatingReviewCard
+              review={secondReview}
+              className="absolute bottom-[8%] left-0 md:bottom-[12%] md:left-[4%] lg:bottom-[12%] lg:left-[-8%]"
+            />
+          )}
         </div>
       </Container>
     </section>
