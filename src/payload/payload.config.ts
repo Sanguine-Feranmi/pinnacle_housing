@@ -49,6 +49,28 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL?.startsWith("https://")
   ? process.env.NEXT_PUBLIC_SITE_URL.replace(/\/$/, "")
   : undefined;
 
+// Supabase requires SSL. With the CA cert we verify the server; without it
+// (local/dev only) we fall back to sslmode=require-style trust and warn,
+// since rejectUnauthorized: false must never be the production default.
+function supabaseSsl() {
+  if (process.env.SUPABASE_DB_CA_CERT) {
+    return {
+      rejectUnauthorized: true,
+      ca: Buffer.from(process.env.SUPABASE_DB_CA_CERT, "base64").toString("utf8"),
+    };
+  }
+  if (process.env.NODE_ENV === "production") {
+    throw new Error(
+      "SUPABASE_DB_CA_CERT is required in production (base64-encoded Supabase CA certificate).",
+    );
+  }
+  console.warn(
+    "[payload.config] SUPABASE_DB_CA_CERT not set — connecting without certificate verification. " +
+      "Development only; production requires SUPABASE_DB_CA_CERT.",
+  );
+  return { rejectUnauthorized: false };
+}
+
 export default buildConfig({
   serverURL: siteUrl,
   csrf: siteUrl ? [siteUrl] : [],
@@ -107,8 +129,32 @@ export default buildConfig({
     outputFile: path.resolve(dirname, "payload-types.ts"),
   },
   db: postgresAdapter({
+    schemaName: "payload",
+    migrationDir: path.resolve(dirname, "migrations"),
+    // Push mode does concurrent per-table schema introspection on every
+    // init, which can out-run a hosted pooler's connection limit (observed
+    // against Supabase's free-tier session pooler) and leak idle
+    // connections when it does. Now that a migration is committed, always
+    // apply schema changes via `npm run migrate:create` + `npm run migrate`
+    // instead — opt back into push only for a genuinely local Postgres.
+    push: process.env.PAYLOAD_PUSH === "true",
     pool: {
       connectionString: process.env.DATABASE_URL,
+      max: process.env.NODE_ENV === "production" ? 5 : 10,
+      // In production (serverless) idle connections should recycle quickly.
+      // Locally, migrations/seed interleave slow non-DB work (media
+      // fetch/processing) between queries, which a short idle timeout
+      // mistakes for a dead connection — disable it there.
+      idleTimeoutMillis: process.env.NODE_ENV === "production" ? 10_000 : 0,
+      connectionTimeoutMillis: 10_000,
+      // Without these, a connection the pooler silently drops just hangs
+      // the next query forever instead of erroring (observed against
+      // Supabase's session pooler) — keepAlive detects the dead socket,
+      // query_timeout bounds how long a stuck query can block.
+      keepAlive: true,
+      keepAliveInitialDelayMillis: 5_000,
+      query_timeout: 30_000,
+      ssl: supabaseSsl(),
     },
   }),
   email: emailAdapter,
