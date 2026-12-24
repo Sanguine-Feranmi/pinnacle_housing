@@ -4,6 +4,10 @@ import { z } from "zod";
 // clear message instead of surfacing as an obscure runtime error later.
 const envSchema = z.object({
   DATABASE_URL: z.string().min(1, "DATABASE_URL is required"),
+  // Session-pooler URL, used only for migrations and the seed script.
+  DATABASE_MIGRATE_URL: z.string().optional(),
+  // Base64-encoded Supabase CA certificate. Required in production.
+  SUPABASE_DB_CA_CERT: z.string().optional(),
   PAYLOAD_SECRET: z.string().min(32, "PAYLOAD_SECRET must be at least 32 characters"),
   NEXT_PUBLIC_SITE_URL: z.string().url(),
 
