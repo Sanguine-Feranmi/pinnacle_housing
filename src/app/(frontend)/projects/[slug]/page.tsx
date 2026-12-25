@@ -9,8 +9,6 @@ export async function generateStaticParams() {
   return projects.map(({ slug }) => ({ slug }));
 }
 
-export const dynamicParams = false;
-
 async function load(slug: string) {
   return (await getContent("projects")).find((project) => project.slug === slug);
 }

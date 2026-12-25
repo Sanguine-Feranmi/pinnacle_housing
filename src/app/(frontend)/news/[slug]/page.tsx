@@ -9,8 +9,6 @@ export async function generateStaticParams() {
   return posts.map(({ slug }) => ({ slug }));
 }
 
-export const dynamicParams = false;
-
 async function load(slug: string) {
   return (await getContent("posts")).find((post) => post.slug === slug);
 }

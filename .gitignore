@@ -34,10 +34,6 @@ yarn-error.log*
 .env*
 !.env.example
 
-# payload
-/public/media
-/.payload-import-map.json
-
 # vercel
 .vercel
 

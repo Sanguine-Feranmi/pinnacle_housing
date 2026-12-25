@@ -8,8 +8,6 @@ export async function generateStaticParams() {
   return services.map(({ slug }) => ({ slug }));
 }
 
-export const dynamicParams = false;
-
 async function load(slug: string) {
   return (await getContent("services")).find((service) => service.slug === slug);
 }
