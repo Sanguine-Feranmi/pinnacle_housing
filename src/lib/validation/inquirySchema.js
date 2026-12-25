@@ -1,8 +1,6 @@
 import { z } from "zod";
-import { parsePhoneNumberWithError } from "libphonenumber-js";
 
-// Shared between the client form (react-hook-form + zodResolver) and the
-// /api/forms/inquiry route handler, so both sides validate the same payload.
+// Validates the Project Inquiry form before it's turned into a mailto link.
 
 const required = {
   name: z.string().trim().min(2, "Name must be at least 2 characters").max(100, "Name is too long"),
@@ -52,9 +50,6 @@ export function createInquirySchema(fields = ALL_FIELDS, { relaxLocation = false
     message,
     consent,
     source: z.enum(["services-page", "contact-page", "other"]).optional(),
-    sourcePath: z.string().max(200).optional(),
-    website: z.string().max(200).optional().default(""),
-    turnstileToken: z.string().optional(),
   });
 }
 
@@ -70,19 +65,4 @@ export const inquiryDefaultValues = {
   service: "",
   message: "",
   consent: false,
-  website: "",
 };
-
-// Server-only: validates the phone number against the chosen country and
-// normalizes it to E.164. Returns null when invalid so the caller can turn
-// it into a field error without throwing.
-export function normalizePhone(phone, countryCode) {
-  try {
-    // Accepts both local (0803...) and international (+234803...) forms.
-    const parsed = parsePhoneNumberWithError(phone, { defaultCallingCode: countryCode.replace("+", "") });
-    if (!parsed.isValid()) return null;
-    return parsed.format("E.164");
-  } catch {
-    return null;
-  }
-}

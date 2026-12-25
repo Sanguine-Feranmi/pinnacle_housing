@@ -4,7 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { ScanFace, Mail, Wallet, Flag, BriefcaseBusiness, MessageSquareText, Send, Loader2, CheckCircle2 } from "lucide-react";
+import { ScanFace, Mail, Wallet, Flag, BriefcaseBusiness, MessageSquareText, Send, CheckCircle2 } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -17,6 +17,7 @@ import PhoneField from "@/components/forms/PhoneField";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
 import { ALL_FIELDS, createInquirySchema, inquiryDefaultValues } from "@/lib/validation/inquirySchema";
 import { useSite } from "@/lib/content/SiteContext";
+import { submitInquiry } from "@/lib/forms/submitInquiry";
 
 const FIELD_CLASS =
   "h-11 w-full rounded-md border border-[#2A2A2A] bg-black pr-3 pl-10 text-sm text-white placeholder:text-[#BFBFBF] transition-colors duration-150 focus-visible:border-brand focus-visible:ring-1 focus-visible:ring-brand aria-invalid:border-red-500";
@@ -24,12 +25,9 @@ const FIELD_CLASS =
 const SELECT_TRIGGER_CLASS =
   "h-11 w-full justify-between rounded-md border border-[#2A2A2A] bg-black pr-3 pl-10 text-sm text-white hover:bg-black data-placeholder:text-[#BFBFBF] focus-visible:border-brand focus-visible:ring-1 focus-visible:ring-brand aria-invalid:border-red-500";
 
-const SUBMIT_ERROR = "Something went wrong submitting your inquiry. Please try again.";
-
 export default function ProjectInquiryForm({ defaultService = "", fields = ALL_FIELDS, variant = "full", source }) {
-  const { budgets, locations, services } = useSite();
-  const [status, setStatus] = useState("idle"); // idle | submitting | success
-  const [submitError, setSubmitError] = useState(null);
+  const { budgets, locations, services, contact } = useSite();
+  const [status, setStatus] = useState("idle"); // idle | success
 
   const compact = variant === "compact";
   const isDesktop = useMediaQuery("(min-width: 1024px)");
@@ -43,42 +41,22 @@ export default function ProjectInquiryForm({ defaultService = "", fields = ALL_F
     defaultValues: { ...inquiryDefaultValues, service: defaultService || inquiryDefaultValues.service },
   });
 
-  async function onSubmit(values) {
-    setSubmitError(null);
-    setStatus("submitting");
-    try {
-      const res = await fetch("/api/forms/inquiry", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...values, source: source ?? "services-page", sourcePath: window.location.pathname }),
-      });
-      if (!res.ok) {
-        const { errors, message } = await res.json().catch(() => ({}));
-        const invalid = Object.entries(errors ?? {}).filter(([name]) => fields.includes(name));
-        invalid.forEach(([name, text], i) => form.setError(name, { message: text }, { shouldFocus: i === 0 }));
-        setStatus("idle");
-        if (invalid.length === 0) setSubmitError(message ?? SUBMIT_ERROR);
-        return;
-      }
-      setStatus("success");
-    } catch {
-      setStatus("idle");
-      setSubmitError(SUBMIT_ERROR);
-    }
+  function onSubmit(values) {
+    submitInquiry(contact.email, { ...values, source: source ?? "services-page" });
+    setStatus("success");
   }
 
   function handleSendAnother() {
     form.reset({ ...inquiryDefaultValues, service: defaultService || inquiryDefaultValues.service });
     setStatus("idle");
-    setSubmitError(null);
   }
 
   if (status === "success") {
     return (
       <div className="flex flex-col items-center rounded-xl border border-border bg-black p-4 py-16 text-center">
         <CheckCircle2 size={40} className="text-brand" aria-hidden="true" />
-        <p className="mt-4 text-sm font-medium text-white">Thank you! We&apos;ll be in touch shortly.</p>
-        <p className="mt-1 text-sm text-ink">We&apos;ve received your project details.</p>
+        <p className="mt-4 text-sm font-medium text-white">Thank you!</p>
+        <p className="mt-1 text-sm text-ink">We&apos;ve opened an email with your project details — just hit send.</p>
         <Button type="button" variant="ghost" className="mt-6" onClick={handleSendAnother}>
           Send another
         </Button>
@@ -271,18 +249,6 @@ export default function ProjectInquiryForm({ defaultService = "", fields = ALL_F
     />
   );
 
-  // Hidden from people; bots that fill in every field give themselves away.
-  const honeypot = (
-    <input
-      type="text"
-      tabIndex={-1}
-      autoComplete="off"
-      aria-hidden="true"
-      className="absolute left-[-9999px] size-px"
-      {...form.register("website")}
-    />
-  );
-
   const consentAndSubmit = (
     <div
       className={
@@ -323,18 +289,13 @@ export default function ProjectInquiryForm({ defaultService = "", fields = ALL_F
       <Button
         type="submit"
         variant="primary"
-        disabled={status === "submitting"}
         className={
           compact
             ? "mt-6 h-12 w-full gap-2 px-10 md:mt-0 md:w-auto lg:h-11"
             : "mt-4 h-12 w-full gap-2 px-6 md:mt-0 md:h-10 md:w-auto"
         }
       >
-        {status === "submitting" ? (
-          <Loader2 size={16} className="animate-spin" aria-hidden="true" />
-        ) : (
-          <Send size={16} aria-hidden="true" />
-        )}
+        <Send size={16} aria-hidden="true" />
         Send
       </Button>
     </div>
@@ -382,13 +343,6 @@ export default function ProjectInquiryForm({ defaultService = "", fields = ALL_F
 
             {messageField}
 
-            {submitError && (
-              <p className="text-sm text-red-500" role="alert">
-                {submitError}
-              </p>
-            )}
-
-            {honeypot}
             {consentAndSubmit}
           </div>
         </form>
@@ -408,13 +362,6 @@ export default function ProjectInquiryForm({ defaultService = "", fields = ALL_F
           {serviceField}
           {messageField}
 
-          {submitError && (
-            <p className="text-sm text-red-500 lg:col-span-3" role="alert">
-              {submitError}
-            </p>
-          )}
-
-          {honeypot}
           {consentAndSubmit}
         </div>
       </form>

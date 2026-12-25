@@ -11,30 +11,20 @@ import Facebook from "@/components/shared/icons/Facebook";
 import Linkedin from "@/components/shared/icons/Linkedin";
 import Twitter from "@/components/shared/icons/Twitter";
 import Youtube from "@/components/shared/icons/Youtube";
+import { subscribeNewsletter } from "@/lib/forms/subscribeNewsletter";
 
 const SOCIAL_ICONS = { facebook: Facebook, linkedin: Linkedin, twitter: Twitter, youtube: Youtube };
 
-function EmailForm() {
-  const [status, setStatus] = useState("idle"); // idle | sending | done | error
+function EmailForm({ to }) {
+  const [status, setStatus] = useState("idle"); // idle | done
 
-  async function handleSubmit(e) {
+  function handleSubmit(e) {
     e.preventDefault();
-    if (status === "sending") return;
     const formElement = e.currentTarget;
-    setStatus("sending");
-    try {
-      const res = await fetch("/api/forms/newsletter", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        // Asking to subscribe is the consent the schema requires.
-        body: JSON.stringify({ email: new FormData(formElement).get("email"), consent: true }),
-      });
-      if (!res.ok) throw new Error("Request failed");
-      formElement.reset();
-      setStatus("done");
-    } catch {
-      setStatus("error");
-    }
+    const email = new FormData(formElement).get("email");
+    subscribeNewsletter(to, email);
+    formElement.reset();
+    setStatus("done");
   }
 
   return (
@@ -57,15 +47,14 @@ function EmailForm() {
         </button>
       </form>
       <p role="status" className="mt-2 max-w-[260px] text-xs text-ink empty:hidden">
-        {status === "done" && "Thank you, you're subscribed."}
-        {status === "error" && "That didn't work. Please check the address and try again."}
+        {status === "done" && "We've opened an email to subscribe that address — just hit send."}
       </p>
     </>
   );
 }
 
 export default function Footer() {
-  const { socials, footerColumns, copyright } = useSite();
+  const { socials, footerColumns, copyright, contact } = useSite();
 
   return (
     <footer className="pt-16">
@@ -73,7 +62,7 @@ export default function Footer() {
         <div className="grid grid-cols-1 gap-12 md:gap-0 lg:grid-cols-[1fr_3fr]">
           <div>
             <Logo />
-            <EmailForm />
+            <EmailForm to={contact.email} />
           </div>
 
           <div className="grid grid-cols-3 gap-8 md:mt-12 md:grid-cols-5 md:gap-4 lg:mt-0 lg:grid-cols-5 lg:gap-8">

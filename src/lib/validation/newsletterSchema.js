@@ -11,7 +11,4 @@ export const newsletterSchema = z.object({
   consent: z.boolean().refine((value) => value === true, {
     message: "You must agree to the Privacy Policy",
   }),
-  source: z.string().max(100).optional().default("footer"),
-  website: z.string().max(200).optional().default(""),
-  turnstileToken: z.string().optional(),
 });

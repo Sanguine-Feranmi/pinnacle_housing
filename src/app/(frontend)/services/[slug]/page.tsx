@@ -1,24 +1,17 @@
 import type { Metadata } from "next";
-import { draftMode } from "next/headers";
 import { notFound } from "next/navigation";
 import ServicePage from "@/pages-components/ServicePage";
-import { getContent, getDraft } from "@/lib/content";
+import { getContent } from "@/lib/content";
 
 export async function generateStaticParams() {
   const services = await getContent("services");
-  // Next.js needs at least one page to build; with nothing published, this
-  // one simply answers "not found".
-  return services.length ? services.map(({ slug }) => ({ slug })) : [{ slug: "none" }];
+  return services.map(({ slug }) => ({ slug }));
 }
 
-// Reading `params` counts as dynamic under `cacheComponents`. The content is
-// cached, so there is nothing slow to stream behind a fallback: block instead.
-export const instant = false;
+export const dynamicParams = false;
 
 async function load(slug: string) {
-  const { isEnabled } = await draftMode();
-  const draft = isEnabled ? await getDraft("services", slug) : null;
-  return draft ?? (await getContent("services")).find((service) => service.slug === slug);
+  return (await getContent("services")).find((service) => service.slug === slug);
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
