@@ -12,7 +12,7 @@ export const services = {
         "Pinnacle's commitment to excellence extends beyond just constructing buildings - it's about crafting exceptional spaces that inspire and delight.",
       images: [
         {
-          src: "/home.jpg",
+          src: "/images/home.jpg",
           alt: "Residential home under construction by Pinnacle",
         },
       ],
@@ -27,7 +27,7 @@ export const services = {
         title: "Custom Homes",
         description:
           "At Pinnacle, we specialize in designing and building custom homes that are tailored to our clients' specific needs and preferences. Our team of architects and designers work closely with our clients to create a home that is both beautiful and functional, incorporating the latest technologies and materials to ensure that it is energy-efficient, durable, and comfortable.",
-        image: "/custom-home.jpg",
+        image: "/images/custom-home.jpg",
         imageAlt: "Row of terraced houses with orange tiled roofs and roses",
       },
       {
@@ -35,7 +35,7 @@ export const services = {
         title: "Community Development",
         description:
           "Pinnacle has a proven track record of developing vibrant, sustainable communities that offer a high quality of life for residents. Our team of experts works closely with local authorities and stakeholders to create communities that are well-planned, well-designed, and well-connected, with a range of amenities and services that cater to the needs of residents.",
-        image: "/renovation.jpg",
+        image: "/images/renovation.jpg",
         imageAlt: "Facade of a residential tower covered in trees and greenery",
       },
       {
@@ -43,7 +43,7 @@ export const services = {
         title: "Renovations",
         description:
           "Whether you're looking to update a single room or transform an entire property, Pinnacle has the expertise and experience to get the job done right. Our team of renovation specialists works closely with our clients to develop a plan that meets their needs and budget, while ensuring that the finished product is both beautiful and functional.",
-        image: "/renovation-2.jpg",
+        image: "/images/renovation-2.jpg",
         imageAlt: "Interior under renovation with a painter and a small white dog",
       },
     ],

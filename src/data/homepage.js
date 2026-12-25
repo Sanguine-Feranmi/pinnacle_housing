@@ -14,7 +14,7 @@ export const hero = {
   title: ["Creating a Better", "Tomorrow, One", "Home at a Time"],
   description:
     "We've built a reputation for delivering exceptional results and exceeding our clients' expectations. From luxurious residential homes to state-of-the-art commercial properties, our team of experts is dedicated to bringing your vision to life.",
-  image: "/tower.png",
+  image: "/images/tower.png",
   imageAlt: "Ornate golden skyscraper tower",
   primaryCta: { label: "Schedule a Call", href: "/contact#inquiry" },
   secondaryCta: { label: "View Our Projects", href: "/projects" },
@@ -46,23 +46,23 @@ export const aboutBanner = {
   description:
     "With a commitment to excellence and a focus on innovation, we've established ourselves as a leader in the real estate and construction industry.",
   cta: { label: "Learn More About Us...", href: "/about" },
-  interiorImage1: "/we-are-building-faded.png",
-  interiorImage2: "/we-are-building-faded.png",
+  interiorImage1: "/images/we-are-building-faded.png",
+  interiorImage2: "/images/we-are-building-faded.png",
 };
 
 export const ratingSummary = {
   avatars: [
-    "/john-doe.png",
-    "/jane-doe.png",
-    "/john-doe.png",
-    "/jane-doe.png",
+    "/images/john-doe.png",
+    "/images/jane-doe.png",
+    "/images/john-doe.png",
+    "/images/jane-doe.png",
   ],
   rating: 4.3,
   label: "4.3/5 Rated by 300+ Professionals",
 };
 
 const PROJECT_IMAGE = [
-  "/featured-project-1.png", "/featured-project-2.png", "/featured-project-3.png", "/featured-project-4.png", "/featured-project-5.png", "/featured-project-6.png","/featured-project-1.png", "/featured-project-2.png", "/featured-project-3.png", "/featured-project-4.png", "/featured-project-5.png", "/featured-project-6.png",
+  "/images/featured-project-1.png", "/images/featured-project-2.png", "/images/featured-project-3.png", "/images/featured-project-4.png", "/images/featured-project-5.png", "/images/featured-project-6.png","/images/featured-project-1.png", "/images/featured-project-2.png", "/images/featured-project-3.png", "/images/featured-project-4.png", "/images/featured-project-5.png", "/images/featured-project-6.png",
 ];
 
 export const projects = [
@@ -167,7 +167,7 @@ export const projects = [
   },
 ];
 
-const SERVICE_IMAGE = ["/services.png", "/featured-project-1.png", "/featured-project-2.png", "/featured-project-3.png", "/featured-project-4.png", "/featured-project-5.png", "/featured-project-6.png"];
+const SERVICE_IMAGE = ["/images/services.png", "/images/featured-project-1.png", "/images/featured-project-2.png", "/images/featured-project-3.png", "/images/featured-project-4.png", "/images/featured-project-5.png", "/images/featured-project-6.png"];
 
 export const servicesByCategory = {
   residential: [
@@ -312,7 +312,7 @@ export const testimonials = [
     name: "Jane Doe",
     role: "Owner",
     company: "Smith & Co.",
-    avatar: "/jane-doe.png",
+    avatar: "/images/jane-doe.png",
   },
   {
     id: "t2",
@@ -321,7 +321,7 @@ export const testimonials = [
     name: "David L. Lee",
     role: "CEO",
     company: "Lee Enterprises",
-    avatar: "/john-doe.png",
+    avatar: "/images/john-doe.png",
   },
   {
     id: "t4",
@@ -331,7 +331,7 @@ export const testimonials = [
     name: "Emily J. Smith",
     role: "Project Manager",
     company: "TODO Company",
-    avatar: "/emily-smith.png",
+    avatar: "/images/emily-smith.png",
     desktopOnly: true,
   },
   {
@@ -341,7 +341,7 @@ export const testimonials = [
     name: "Sarah K. Johnson",
     role: "Project Manager",
     company: "Johnson Construction",
-    avatar: "/sarah-K.png",
+    avatar: "/images/sarah-K.png",
   },
 ];
 

@@ -7,11 +7,11 @@ export const hero = {
     "With a commitment to quality, innovation, and customer satisfaction, we've established ourselves as a trusted leader in the construction and real estate industry. We're passionate about building exceptional homes and communities that exceed our clients' expectations.",
   images: [
     {
-      src: "/team-meeting.jpg",
+      src: "/images/team-meeting.jpg",
       alt: "Pinnacle team collaborating in a meeting",
     },
     {
-      src: "/team-meet.jpg",
+      src: "/images/team-meet.jpg",
       alt: "Modern living room interior by Pinnacle",
     },
   ],
@@ -27,7 +27,7 @@ export const story = {
     text: "\"At Pinnacle, we believe that every home we build should be a masterpiece - a reflection of our clients' dreams and aspirations. That's why we're dedicated to pushing the boundaries of what's possible in construction and real estate.\"",
     name: "Prof. Kurt",
     role: "Founder and CEO",
-    avatar: "/founder.png",
+    avatar: "/images/founder.png",
   },
   valuesIntro:
     "At Pinnacle, we're guided by a set of core values that shape our approach to every project we undertake. These values include:",
@@ -72,7 +72,7 @@ export const achievements = {
   ],
 };
 
-const TEAM_PHOTO = ["/founder.png", "/vp-operation.png", "/director-of-design.png", "/jane-doe.png", "/john-doe.png", "/emily-smith.png", "/sarah-K.png","/jane-doe.png","/john-doe.png","/emily-smith.png","/sarah-K.png"];
+const TEAM_PHOTO = ["/images/founder.png", "/images/vp-operation.png", "/images/director-of-design.png", "/images/jane-doe.png", "/images/john-doe.png", "/images/emily-smith.png", "/images/sarah-K.png","/images/jane-doe.png","/images/john-doe.png","/images/emily-smith.png","/images/sarah-K.png"];
 
 export const team = {
   title: "Our experienced team",

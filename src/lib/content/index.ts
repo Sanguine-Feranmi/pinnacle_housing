@@ -1,3 +1,4 @@
+import { cacheLife } from "next/cache";
 import type { PageContent } from "./types";
 
 import * as about from "@/data/about";
@@ -27,9 +28,15 @@ const fallbackServices = () =>
     };
   });
 
-const copyright = (template: string) => template.replace("{year}", String(new Date().getUTCFullYear()));
+async function currentYear() {
+  "use cache";
+  cacheLife("days");
+  return new Date().getUTCFullYear();
+}
 
-const BUILDERS: { [K in keyof PageContent]: () => PageContent[K] } = {
+const copyright = async (template: string) => template.replace("{year}", String(await currentYear()));
+
+const BUILDERS: { [K in keyof PageContent]: () => PageContent[K] | Promise<PageContent[K]> } = {
   projects: () => {
     const featured = new Set(home.projects.map(({ href }) => href));
     return projectData.projects.map((project) => {
@@ -84,13 +91,13 @@ const BUILDERS: { [K in keyof PageContent]: () => PageContent[K] } = {
 
   terms: () => terms,
 
-  settings: () => ({
+  settings: async () => ({
     contact: site.contact,
     mapsUrl: site.mapsUrl,
     socials: site.socials,
     budgets: form.budgets,
     locations: form.locations,
-    copyright: copyright(home.footerCopyright),
+    copyright: await copyright(home.footerCopyright),
   }),
 };
 

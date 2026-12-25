@@ -27,7 +27,7 @@ export const homeSections = {
 };
 
 export const projectsPage = {
-  mapImage: { src: "/project-home.png", alt: "Aerial map of Pinnacle project locations" },
+  mapImage: { src: "/images/project-home.png", alt: "Aerial map of Pinnacle project locations" },
   title: "Our Exceptional Projects",
   description:
     "Explore our portfolio to see the breadth and quality of our work, and get inspired to start your own dream project.",
@@ -44,5 +44,5 @@ export const contactPage = {
   title: ["Contact Us"],
   description:
     "We value your feedback and would love to hear from you. Whether you have a question, a comment, or a suggestion, we're here to listen and help in any way we can.",
-  images: [{ src: "/contact.png", alt: "Outdoor lounge designed by Pinnacle" }],
+  images: [{ src: "/images/contact.png", alt: "Outdoor lounge designed by Pinnacle" }],
 };

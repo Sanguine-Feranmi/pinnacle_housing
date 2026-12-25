@@ -1,7 +1,7 @@
 // All Projects listing + detail copy, map pins and filter options.
 
 const PROJECT_IMAGE = [
-  "/featured-project-1.png", "/featured-project-2.png", "/featured-project-3.png", "/featured-project-4.png", "/featured-project-5.png", "/featured-project-6.png","/featured-project-1.png", "/featured-project-2.png", "/featured-project-3.png", "/featured-project-4.png", "/featured-project-5.png", "/featured-project-6.png",
+  "/images/featured-project-1.png", "/images/featured-project-2.png", "/images/featured-project-3.png", "/images/featured-project-4.png", "/images/featured-project-5.png", "/images/featured-project-6.png","/images/featured-project-1.png", "/images/featured-project-2.png", "/images/featured-project-3.png", "/images/featured-project-4.png", "/images/featured-project-5.png", "/images/featured-project-6.png",
 ];
 const ARTICLE_IMAGE = "https://placehold.co/900x500/0A0A0A/FF5A00?text=Project";
 

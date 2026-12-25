@@ -1,7 +1,7 @@
 // All Blog / News copy and placeholder data. Mirrors the shape lib/api/blog.js
 // will later read from a real backend instead of this file.
 
-const POST_IMAGE = ["/services.png", "/featured-project-1.png", "/featured-project-2.png", "/featured-project-3.png", "/featured-project-4.png", "/featured-project-5.png", "/featured-project-6.png"];
+const POST_IMAGE = ["/images/services.png", "/images/featured-project-1.png", "/images/featured-project-2.png", "/images/featured-project-3.png", "/images/featured-project-4.png", "/images/featured-project-5.png", "/images/featured-project-6.png"];
 const DEFAULT_AUTHOR = { name: "Mira", avatar: "https://placehold.co/64x64/1A1A1A/FFFFFF?text=M"};
 
 // Segmented filter options shown on the listing. "value" is what a post's

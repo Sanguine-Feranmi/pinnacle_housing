@@ -11,7 +11,7 @@ const FIELD_LABELS = {
   message: "Message",
 };
 
-export function buildInquiryMailto(to, values) {
+export function buildInquiryMailto(to: string, values: Record<string, string>) {
   const lines = Object.entries(FIELD_LABELS)
     .map(([key, label]) => {
       if (key === "phone" && values.phone) return `${label}: ${values.countryCode ?? ""}${values.phone}`;
@@ -25,6 +25,6 @@ export function buildInquiryMailto(to, values) {
   return `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 }
 
-export function submitInquiry(to, values) {
+export function submitInquiry(to: string, values: Record<string, string>) {
   window.location.href = buildInquiryMailto(to, values);
 }
