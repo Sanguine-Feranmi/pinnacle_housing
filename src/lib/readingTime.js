@@ -1,6 +1,9 @@
-import { plain } from "@/lib/richtext/readLexical";
-
 const WORDS_PER_MINUTE = 200;
+
+// Flattens a rich-text block's inline children into plain text.
+function plain(children = []) {
+  return children.map((child) => (child.type === "break" ? " " : child.children ? plain(child.children) : child.text)).join("");
+}
 
 // All the text of an article's sections, whichever shape they come in.
 export function sectionsText(sections) {

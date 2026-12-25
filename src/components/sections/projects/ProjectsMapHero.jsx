@@ -4,8 +4,7 @@ import MapPin from "@/components/sections/projects/MapPin";
 import PropertySearchBar from "@/components/sections/projects/PropertySearchBar";
 
 // The original map file has a white notch baked into its top-left corner; the
-// slight scale-up on the <img> below pushes it outside the rounded frame. The
-// admin's pin picker (payload/admin/MapPinPicker.tsx) mirrors this crop.
+// slight scale-up on the <img> below pushes it outside the rounded frame.
 export default function ProjectsMapHero({ mapImage, projects, filterOptions, initialValues, onSearch }) {
   const pinned = projects.filter((project) => project.pin);
 

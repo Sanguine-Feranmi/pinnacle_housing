@@ -32,7 +32,7 @@ const consent = z.boolean().refine((value) => value === true, {
 export const ALL_FIELDS = ["name", "phone", "email", "budget", "location", "service", "message", "consent"];
 
 // `fields` controls which keys are actually required: a key not listed is
-// still accepted on the payload (so unused form state doesn't trip
+// still accepted on the submitted values (so unused form state doesn't trip
 // validation) but isn't enforced. `relaxLocation`, used by the Contact
 // page's compact form (Preferred Location is mobile-only there), always
 // keeps `location` optional regardless of `fields`.
